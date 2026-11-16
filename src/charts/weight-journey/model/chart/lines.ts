@@ -8,11 +8,11 @@ export function line(points: { x: number; y: number }[]): string {
   return points.map((point, index) => `${index ? "L" : "M"}${point.x.toFixed(1)},${point.y.toFixed(1)}`).join("");
 }
 
-/** The Health score of each shown day that has one, as a point on the weight axis. */
+/** The Health WMA of each shown day that has one, as a point on the weight axis. */
 export const healthPoints = (firstShown: string): Point[] =>
   dailyRows
     .filter((dailyRow) => dailyRow.date >= firstShown)
-    .flatMap((dailyRow) => (dailyRow.health === null ? [] : [{ date: dailyRow.date, weight: dailyRow.health }]));
+    .flatMap((dailyRow) => (dailyRow.healthWma === null ? [] : [{ date: dailyRow.date, weight: dailyRow.healthWma }]));
 
 /** Paths for the lines that follow the weight data itself (not the projections). */
 export function actualLines(shown: DayWeight[], point: PointMapper) {

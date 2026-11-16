@@ -81,6 +81,12 @@ export const COLUMNS: Column[] = [
     actual: (tableRow) => tableRow.health,
   },
   {
+    title: () => "Health WMA",
+    note: "weighted moving average of Health over the last 14 days: today counts 14 times, yesterday 13, down to 1",
+    kind: "health",
+    actual: (tableRow) => tableRow.healthWma,
+  },
+  {
     group: "muscleDaily",
     title: (unit) => `Muscle gain (${unit})`,
     kind: "muscle3",
@@ -220,7 +226,7 @@ export const COLUMNS: Column[] = [
   },
   {
     title: () => "Super Weight Average",
-    note: "average of every weight column and Health (not weight loss, blood pressure or muscle gain)",
+    note: "average of every weight column, Health and Health WMA (not weight loss, blood pressure or muscle gain)",
     kind: "weight",
     actual: superAverageOf,
     adjusted: superAverageAdjustedOf,

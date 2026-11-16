@@ -17,7 +17,7 @@ export function Legend({ lines, tapered, fatRatio }: { lines: Lines; tapered: bo
 
       {lines.health && (
         <>
-          <span className="key health" /> Health: (half the pulse pressure + avg BP top + avg BP bottom + weight WMA
+          <span className="key health" /> Health WMA: 14-day weighted average of Health, where Health is (half the pulse pressure + avg BP top + avg BP bottom + weight WMA
           in lb) / 2 − muscle gained, on the weight axis
         </>
       )}

@@ -169,11 +169,14 @@ function buildRows(rows: ReturnType<typeof addBloodPressure<(typeof withMuscle)[
   const finalAvgs = withFinal.map((tableRow) => tableRow.finalAvg);
   const finalAvgsAdj = withFinal.map((tableRow) => tableRow.finalAvgAdj);
 
+  const healths = withFinal.map((tableRow) => healthOf(tableRow));
+
   return withFinal.map((tableRow, index) => ({
     ...tableRow,
     finalAvg3: last3(finalAvgs, index),
     finalAvg3Adj: last3(finalAvgsAdj, index),
-    health: healthOf(tableRow),
+    health: healths[index],
+    healthWma: weightedAverage(healths, index, smoothingRows),
   }));
 }
 

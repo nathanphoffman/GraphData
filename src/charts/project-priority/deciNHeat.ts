@@ -1,25 +1,37 @@
 /** One colour stop on the heat ramp: the deci-n value it sits at, and its hue, saturation, lightness and opacity. */
 type Heat_Stop = { dn: number; hue: number; saturation: number; lightness: number; alpha: number };
 
-/**
- * The heat ramp by deci-n value (the target is 65, the middle of the blue). Blue is best (62.5 to 67.5), green sits either
- * side of it (60 to 62.5 and 67.5 to 70), fading to green-yellow at 70, yellow, orange at 75 and deep red at 80.
- * Below 60 it goes blue-purple, and solid purple from 57.5 down. Stops must stay sorted by dn.
- */
-const HEAT_STOPS: Heat_Stop[] = [
-  { dn: 57.5, hue: 280, saturation: 70, lightness: 38, alpha: 0.75 },
-  { dn: 60, hue: 250, saturation: 70, lightness: 45, alpha: 0.65 },
-  { dn: 61, hue: 135, saturation: 65, lightness: 42, alpha: 0.55 },
-  { dn: 62, hue: 135, saturation: 65, lightness: 42, alpha: 0.55 },
-  { dn: 62.5, hue: 215, saturation: 80, lightness: 45, alpha: 0.65 },
-  { dn: 67.5, hue: 215, saturation: 80, lightness: 45, alpha: 0.65 },
-  { dn: 68, hue: 135, saturation: 65, lightness: 42, alpha: 0.55 },
-  { dn: 69, hue: 135, saturation: 65, lightness: 42, alpha: 0.55 },
-  { dn: 70, hue: 85, saturation: 80, lightness: 48, alpha: 0.5 },
-  { dn: 72.5, hue: 55, saturation: 85, lightness: 50, alpha: 0.5 },
-  { dn: 75, hue: 30, saturation: 90, lightness: 48, alpha: 0.55 },
-  { dn: 80, hue: 0, saturation: 90, lightness: 28, alpha: 0.85 },
+type Heat_Colour = Omit<Heat_Stop, "dn">;
+
+/** Blue sits exactly on the target, and every 1 dn further out (either side) moves one colour down the list. */
+const TARGET_DN = 67.5;
+
+/** Colours from the blue band outward; each one sits 1 dn further from the blue, on both sides of the target. */
+const HEAT_COLOURS: Heat_Colour[] = [
+  { hue: 215, saturation: 100, lightness: 40, alpha: 1 }, // blue
+  { hue: 165, saturation: 100, lightness: 33, alpha: 1 }, // aquamarine
+  { hue: 130, saturation: 100, lightness: 31, alpha: 1 }, // green
+  { hue: 85, saturation: 100, lightness: 35, alpha: 1 }, // green-yellow
+  { hue: 52, saturation: 100, lightness: 38, alpha: 1 }, // yellow
+  { hue: 28, saturation: 100, lightness: 40, alpha: 1 }, // orange
+  { hue: 0, saturation: 100, lightness: 37, alpha: 1 }, // red
 ];
+
+/** The stop for a colour that sits this many dn out from the target (the first, blue, sits on the target). */
+const stopAt = (colour: Heat_Colour, step: number, direction: 1 | -1): Heat_Stop => ({
+  ...colour,
+  dn: TARGET_DN + direction * step,
+});
+
+/** The heat ramp by deci-n value, sorted by dn: red furthest below, blue across the target, red furthest above. */
+const HEAT_STOPS: Heat_Stop[] = [
+  ...HEAT_COLOURS.map((colour, step) => stopAt(colour, step, -1)).reverse(),
+  ...HEAT_COLOURS.map((colour, step) => stopAt(colour, step, 1)),
+];
+
+/** White text with a dark outline, so it reads on every colour from blue to yellow. */
+const TEXT_COLOUR = "#fff";
+const TEXT_SHADOW = "0 0 3px rgba(0, 0, 0, 0.9), 0 1px 2px rgba(0, 0, 0, 0.7)";
 
 /** The ends of the ramp, beyond which the colour no longer changes. */
 const FURTHEST_BELOW = HEAT_STOPS[0].dn;
@@ -36,7 +48,7 @@ function stopsAround(dn: number): [Heat_Stop, Heat_Stop] {
 }
 
 /** The heat colour of a deci-n value blended between the two ramp stops it falls between. */
-export function deciNHeat(dn: number): { backgroundColor: string } {
+export function deciNHeat(dn: number): { backgroundColor: string; color: string; textShadow: string } {
   const clamped = Math.min(Math.max(dn, FURTHEST_BELOW), FURTHEST_ABOVE);
   const [from, to] = stopsAround(clamped);
   const fraction = (clamped - from.dn) / (to.dn - from.dn);
@@ -46,5 +58,5 @@ export function deciNHeat(dn: number): { backgroundColor: string } {
   const lightness = blend(from.lightness, to.lightness, fraction);
   const alpha = blend(from.alpha, to.alpha, fraction);
 
-  return { backgroundColor: `hsl(${hue.toFixed(0)} ${saturation.toFixed(0)}% ${lightness.toFixed(0)}% / ${alpha.toFixed(2)})` };
+  return { backgroundColor: `hsl(${hue.toFixed(0)} ${saturation.toFixed(0)}% ${lightness.toFixed(0)}% / ${alpha.toFixed(2)})`, color: TEXT_COLOUR, textShadow: TEXT_SHADOW };
 }

@@ -16,6 +16,7 @@ export function bandColors(tableRow: WeightRow, show: Show) {
   return [
     band(tableRow.weight, false),
     healthBand(tableRow.health),
+    healthBand(tableRow.healthWma),
     band(tableRow.finalAvg, false),
     band(tableRow.finalAvgAdj, true),
     band(tableRow.finalAvg3, false),

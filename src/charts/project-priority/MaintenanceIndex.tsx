@@ -20,7 +20,7 @@ const LOWEST_QUALITY_HEAT = 50;
 const QUALITY_STEP = 0.1;
 
 /** The deci-n value to aim for, the middle of the blue band. */
-const TARGET_DN = 65;
+const TARGET_DN = 67.5;
 
 /** The goal reaches this far (in dn) either side of the target; the arrows point at it and the checkmark shows inside it. */
 const GOAL_REACH = 2;

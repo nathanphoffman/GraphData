@@ -26,7 +26,7 @@ export const DEFAULT_SHOW: Show = {
   muscleTotal: false,
   dayAverages: false,
   weightLoss: false,
-  allAverages: true,
+  allAverages: false,
   wma: true,
   bloodPressure: false,
   bloodPressureAverage: false,

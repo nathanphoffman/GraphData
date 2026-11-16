@@ -2,7 +2,7 @@ import { completeAverage, yearly } from "./averages";
 import type { WeightRow } from "./rows";
 
 /**
- * Mean of every weight-style column in the table plus Health.
+ * Mean of every weight-style column in the table plus Health and Health WMA.
  * Left out: the monthly weight loss changes, blood pressure and muscle gain.
  * Columns with no value yet are skipped.
  */
@@ -24,10 +24,11 @@ export function superAverageOf(row: WeightRow): number {
     row.finalAvg,
     row.finalAvg3,
     row.health,
+    row.healthWma,
   ]);
 }
 
-/** Same as superAverageOf, but on the muscle-adjusted columns. Health already has the muscle taken off, so it is used as is. */
+/** Same as superAverageOf, but on the muscle-adjusted columns. Health and Health WMA already have the muscle taken off, so they are used as is. */
 export function superAverageAdjustedOf(row: WeightRow): number {
   return completeAverage([
     row.weight - row.muscleTotal,
@@ -46,5 +47,6 @@ export function superAverageAdjustedOf(row: WeightRow): number {
     row.finalAvgAdj,
     row.finalAvg3Adj,
     row.health,
+    row.healthWma,
   ]);
 }
