@@ -1,5 +1,6 @@
 import type { ComponentType } from "react";
 import AllIntelligence from "./all-intelligence/AllIntelligence";
+import AmericanWobble from "./american-wobble/AmericanWobble";
 import AstronomyTargets from "./astronomy-targets/AstronomyTargets";
 import BoardGames from "./board-games/BoardGames";
 import CodeQualityEntropy from "./code-quality-entropy/CodeQualityEntropy";
@@ -164,6 +165,14 @@ export const charts: ChartEntry[] = [
     description:
       "A Monte Carlo simulation of how code quality drifts over many commits: every commit can help or hurt, and the more commits and the lower the quality, the likelier the damage. Tune commit impact, entropy and developer intuition.",
     component: CodeQualityEntropy,
+  },
+  {
+    id: "american-wobble",
+    title: "The American Wobble",
+    category: SCIENCE_CATEGORY,
+    description:
+      "American society wobbles like a pendulum. Something set it swinging at the founding, and it has kept its own rhythm ever since. Ten cycles of highs and lows from 1752, a forecast to 2069, and a window-by-window look at the full turn from 2020.",
+    component: AmericanWobble,
   },
   {
     id: "ralph-loops",

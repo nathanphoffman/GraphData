@@ -1,0 +1,481 @@
+/* The American Wobble */
+.wobble {
+  --wb-card: #ffffff;
+  --wb-line: #e2ded5;
+  --wb-strong-line: #1d1d1f;
+  --wb-ink: #1d1d1f;
+  --wb-soft: #444444;
+  --wb-faint: #888888;
+  --wb-peak: #6b8e0e;
+  --wb-peak-deep: #3f5a08;
+  --wb-peak-tint: #eef3dc;
+  --wb-low: #b3392f;
+  --wb-low-deep: #7a1f17;
+  --wb-good: #14532d;
+  --wb-good-tint: #e3efe6;
+  --wb-assumed: #ece9e1;
+  --wb-later: #fbf6e8;
+  --wb-next: #fff1c9;
+  --wb-shade-1: #f0eee9;
+  --wb-shade-2: #e4e1da;
+  --wb-blue: #2b4c7e;
+  --wb-blue-tint: #c9d6ea;
+  --wb-blue-line: #b9c4d6;
+  --wb-blue-faint: #6a7a94;
+  --wb-fit-strong: #dfe9cf;
+  --wb-fit-mixed: #efe6d3;
+  --wb-variance-high: #b3392f;
+  --wb-variance-medium: #a0741c;
+  --wb-variance-low: #4d6b0e;
+  max-width: 760px;
+  margin: 0 auto;
+  color: var(--wb-ink);
+  line-height: 1.45;
+}
+
+@media (prefers-color-scheme: dark) {
+  .wobble {
+    --wb-card: #242424;
+    --wb-line: #3a3a37;
+    --wb-strong-line: #dddddd;
+    --wb-ink: #e6e6e6;
+    --wb-soft: #bbbbbb;
+    --wb-faint: #999999;
+    --wb-peak: #9fc43a;
+    --wb-peak-deep: #7aa020;
+    --wb-peak-tint: #2a3320;
+    --wb-low: #e0776d;
+    --wb-low-deep: #b3392f;
+    --wb-good: #6fcf97;
+    --wb-good-tint: #1f3326;
+    --wb-assumed: #2b2926;
+    --wb-later: #2c2820;
+    --wb-next: #3d3414;
+    --wb-shade-1: #202020;
+    --wb-shade-2: #1a1a1a;
+    --wb-blue: #4f7cc4;
+    --wb-blue-tint: #26324a;
+    --wb-blue-line: #44526b;
+    --wb-blue-faint: #93a4c4;
+    --wb-fit-strong: #2f3d1c;
+    --wb-fit-mixed: #3b3220;
+    --wb-variance-high: #e0776d;
+    --wb-variance-medium: #d6a24a;
+    --wb-variance-low: #9fc43a;
+  }
+}
+
+.wobble h2 {
+  font-size: 22px;
+  margin: 28px 0 6px;
+}
+
+/* Text pieces and paragraphs */
+.wb-strong {
+  font-weight: 700;
+}
+
+.wb-italic {
+  font-style: italic;
+}
+
+.wobble .wb-good {
+  color: var(--wb-good);
+}
+
+.wb-points p {
+  font-size: 14.5px;
+  color: var(--wb-soft);
+  margin: 0 0 9px;
+}
+
+.wb-points .wb-strong {
+  color: var(--wb-ink);
+}
+
+.wb-intro {
+  font-size: 14.5px;
+  color: var(--wb-soft);
+  margin: 0 0 12px;
+}
+
+.wb-key {
+  font-size: 13px;
+  color: var(--wb-faint);
+  line-height: 1.5;
+}
+
+.wb-foot {
+  font-size: 13px;
+  color: var(--wb-faint);
+  margin-top: 16px;
+}
+
+.wb-foot p {
+  margin: 0 0 4px;
+}
+
+.wb-notice {
+  font-size: 14px;
+  color: var(--wb-soft);
+  background: var(--wb-card);
+  border: 1px solid var(--wb-line);
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin: 14px 0;
+}
+
+.wb-equation {
+  background: var(--wb-card);
+  border: 1px solid var(--wb-line);
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin: 18px 0 20px;
+  font-size: 15px;
+}
+
+.wb-factors {
+  font-size: 13.5px;
+  color: var(--wb-faint);
+}
+
+/* Tables */
+.wb-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 16px;
+}
+
+.wb-table th {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--wb-faint);
+  text-align: left;
+  padding: 0 8px 8px;
+  border-bottom: 2px solid var(--wb-strong-line);
+}
+
+.wb-table td {
+  padding: 9px 8px;
+  border-bottom: 1px solid var(--wb-line);
+  vertical-align: top;
+}
+
+.wb-number {
+  color: var(--wb-faint);
+  width: 22px;
+  font-size: 14px;
+}
+
+.wb-innovation-cell {
+  width: 104px;
+}
+
+.wb-detail {
+  display: block;
+  font-size: 12.5px;
+  color: var(--wb-faint);
+  font-weight: 400;
+  margin-top: 2px;
+}
+
+.wb-year {
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.wb-year-good,
+.wb-good-year {
+  color: var(--wb-good);
+}
+
+.wb-year-peak,
+.wb-peak-year {
+  color: var(--wb-peak);
+}
+
+.wb-year-low,
+.wb-low-year {
+  color: var(--wb-low);
+}
+
+.wb-row-assumed td {
+  background: var(--wb-assumed);
+}
+
+.wb-row-later td {
+  background: var(--wb-later);
+}
+
+.wb-row-next td {
+  background: var(--wb-next);
+}
+
+.wb-badge {
+  font-size: 11px;
+  background: var(--wb-strong-line);
+  color: var(--wb-card);
+  border-radius: 4px;
+  padding: 1px 6px;
+  margin-left: 6px;
+}
+
+/* Tags: strength (peaks green, lows red) and innovation (blue) */
+.wb-strength,
+.wb-innovation {
+  white-space: nowrap;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  border-radius: 4px;
+  padding: 1px 5px;
+  display: inline-block;
+  margin-top: 3px;
+}
+
+.wb-peak-strong {
+  background: var(--wb-peak);
+  color: #ffffff;
+}
+
+.wb-peak-very-strong {
+  background: var(--wb-peak-deep);
+  color: #ffffff;
+}
+
+.wb-peak-weak {
+  border: 1px solid var(--wb-faint);
+  color: var(--wb-faint);
+}
+
+.wb-peak-very-weak {
+  border: 1px dashed var(--wb-faint);
+  color: var(--wb-faint);
+}
+
+.wb-low-strong {
+  background: var(--wb-low);
+  color: #ffffff;
+}
+
+.wb-low-very-strong {
+  background: var(--wb-low-deep);
+  color: #ffffff;
+}
+
+.wb-low-weak {
+  border: 1px solid var(--wb-low);
+  color: var(--wb-low);
+}
+
+.wb-low-very-weak {
+  border: 1px dashed var(--wb-low);
+  color: var(--wb-low);
+}
+
+.wb-innovation {
+  padding: 2px 6px;
+}
+
+.wb-innovation-very-high {
+  background: var(--wb-blue);
+  color: #ffffff;
+}
+
+.wb-innovation-high {
+  background: var(--wb-blue-tint);
+  color: var(--wb-blue-faint);
+}
+
+.wb-innovation-moderate {
+  border: 1px solid var(--wb-blue-line);
+  color: var(--wb-blue-faint);
+}
+
+.wb-innovation-low {
+  border: 1px dashed var(--wb-blue-line);
+  color: var(--wb-blue-faint);
+}
+
+/* Alternative futures table */
+.wb-scenarios .wb-group {
+  text-align: center;
+  text-transform: none;
+  font-size: 12px;
+  border-bottom: 1px solid var(--wb-line);
+}
+
+.wb-scenario-name {
+  width: 190px;
+}
+
+.wb-scenarios td {
+  font-weight: 700;
+}
+
+.wb-scenario-0 td {
+  background: var(--wb-card);
+}
+
+.wb-scenario-1 td {
+  background: var(--wb-shade-1);
+}
+
+.wb-scenario-2 td {
+  background: var(--wb-shade-2);
+}
+
+/* The full cycle */
+.wb-full-cycle {
+  border-top: 2px solid var(--wb-line);
+  margin-top: 30px;
+}
+
+.wb-phase-title {
+  font-size: 13px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--wb-faint);
+  margin: 26px 0 6px;
+  border-bottom: 2px solid var(--wb-strong-line);
+  padding-bottom: 4px;
+}
+
+.wb-window {
+  border-top: 1px solid var(--wb-line);
+  padding: 12px 10px;
+}
+
+.wb-window-goodFeelings {
+  background: var(--wb-good-tint);
+}
+
+.wb-window-peak {
+  background: var(--wb-peak-tint);
+}
+
+.wb-window p {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: var(--wb-soft);
+}
+
+.wb-window-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.wb-window-years {
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.wb-window-years small {
+  font-weight: 600;
+  opacity: 0.6;
+}
+
+.wb-window-goodFeelings .wb-window-years {
+  color: var(--wb-good);
+}
+
+.wb-window-peak .wb-window-years {
+  color: var(--wb-peak);
+}
+
+.wb-window-name {
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.wb-window-name::before {
+  content: "· ";
+  color: var(--wb-faint);
+}
+
+.wb-variance {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.wb-variance-high {
+  color: var(--wb-variance-high);
+}
+
+.wb-variance-medium {
+  color: var(--wb-variance-medium);
+}
+
+.wb-variance-low {
+  color: var(--wb-variance-low);
+}
+
+.wb-phase {
+  font-size: 12px;
+  color: var(--wb-faint);
+}
+
+.wb-match {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  border-radius: 4px;
+  padding: 1px 6px;
+  text-transform: uppercase;
+}
+
+.wb-match-strong {
+  background: var(--wb-fit-strong);
+  color: var(--wb-variance-low);
+}
+
+.wb-match-mixed {
+  background: var(--wb-fit-mixed);
+  color: var(--wb-variance-medium);
+}
+
+.wobble .wb-window .wb-summary {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--wb-ink);
+  margin-top: 8px;
+}
+
+.wobble .wb-window .wb-reason {
+  font-size: 12.5px;
+  color: var(--wb-faint);
+  margin-top: 6px;
+}
+
+.wb-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 16px;
+  margin-top: 8px;
+}
+
+.wb-past-match {
+  font-size: 12.5px;
+  color: var(--wb-faint);
+  line-height: 1.35;
+}
+
+.wb-past-years {
+  display: block;
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--wb-ink);
+}
+
+@media (max-width: 600px) {
+  .wb-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .wb-table {
+    font-size: 14px;
+  }
+}

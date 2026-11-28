@@ -1,0 +1,1169 @@
+{
+  "points": [
+    [
+      {
+        "text": "Why a rhythm at all.",
+        "strong": true
+      },
+      {
+        "text": " Hit a bell at random, hard or soft, and it still rings at its own pitch. The bell's shape sets the rhythm, not the blows. Here the shape is how long the electorate takes to turn over, and wars, crashes and other shocks are the random blows."
+      }
+    ],
+    [
+      {
+        "text": "The push.",
+        "strong": true
+      },
+      {
+        "text": " Every year ~2.5–3% of voters are replaced. Each new cohort never lived under the old settlement. Once about two-thirds of the electorate has turned over, the majority tends to want change, and the system usually resets."
+      }
+    ],
+    [
+      {
+        "text": "Weak vs. strong highs.",
+        "strong": true
+      },
+      {
+        "text": " The highs tend to alternate; so far, two weak highs have never come back to back. A "
+      },
+      {
+        "text": "strong",
+        "italic": true
+      },
+      {
+        "text": " high is usually a real rebuild of institutions and tends to last longer (1950s–60s). A "
+      },
+      {
+        "text": "weak",
+        "italic": true
+      },
+      {
+        "text": " high is more of a clampdown: prosperity can mask problems that often end in a crash (1929, 2008)."
+      }
+    ],
+    [
+      {
+        "text": "How strong or weak.",
+        "strong": true
+      },
+      {
+        "text": " Each high and low gets one tag on a four-step scale: "
+      },
+      {
+        "text": "very weak, weak, strong, very strong",
+        "italic": true
+      },
+      {
+        "text": ". It combines two things: the type (a real rebuild versus a clampdown, which alternate) and the length of the gap leading up to it. Longer gaps have tended to bring stronger highs and milder lows: the 37-year run into 1965 produced the strongest high and the mildest low (1984). For lows, \"strong\" means deep and severe. The 2040 high follows a ~38-year gap, the longest yet, so it is tagged likely very strong, and the 2069 low likely very weak. The Civil War is the main exception."
+      }
+    ],
+    [
+      {
+        "text": "Why they alternate.",
+        "strong": true
+      },
+      {
+        "text": " The likely reason: a strong high builds institutions people trust. When the next generation starts questioning them, the majority still remembers those institutions working, so it tends to protect them instead of rebuilding. That's the weak high. Its hidden problems often surface in a crash that discredits the old order, clearing the way for a real rebuild."
+      }
+    ],
+    [
+      {
+        "text": "Kicks.",
+        "strong": true
+      },
+      {
+        "text": " Wars, crashes and pandemics act like random kicks. They can make a low feel deeper, but they don't seem to change the rhythm much."
+      }
+    ],
+    [
+      {
+        "text": "How it feels.",
+        "strong": true
+      },
+      {
+        "text": " The peak usually isn't when people feel best. People judge direction more than level, and they get used to good times quickly. The best mood tends to come on the way up, about two-thirds of the way from a low to the next peak, when things are improving fastest and everyone can see it. That's the "
+      },
+      {
+        "text": "good feelings",
+        "strong": true,
+        "good": true
+      },
+      {
+        "text": " column: the 1950s, not the 1960s; the mid-90s, not 1999."
+      }
+    ],
+    [
+      {
+        "text": "Speed.",
+        "strong": true
+      },
+      {
+        "text": " Longer lives and fewer births slow the swing. Innovation speeds it up: compared with very-high-innovation eras (railroads, electricity, possibly AI and other new tech), high eras run about 29% longer, moderate eras about 53% and low (pre-industrial) eras about 74%."
+      }
+    ]
+  ],
+  "equation": {
+    "formula": "(childbearing age + adult life expectancy ÷ turnover % − voting age) × innovation factor",
+    "factors": "Innovation factor: very high 1.00 · high 1.29 · moderate 1.53 · low 1.74",
+    "factorNote": "each step down 85% the size of the one above",
+    "label": "Gap between highs"
+  },
+  "cycles": [
+    {
+      "number": 1,
+      "kind": "assumed",
+      "innovation": {
+        "level": "LOW*",
+        "note": "Farming, sail"
+      },
+      "goodFeelings": {
+        "year": 1752,
+        "note": "Colonial peace, growth"
+      },
+      "peak": {
+        "year": 1758,
+        "note": "Tide turns against France"
+      },
+      "low": {
+        "year": 1775,
+        "note": "Revolution begins"
+      }
+    },
+    {
+      "number": 2,
+      "kind": "past",
+      "innovation": {
+        "level": "LOW*",
+        "note": "Farming, sail"
+      },
+      "goodFeelings": {
+        "year": 1787,
+        "note": "Constitutional Convention"
+      },
+      "peak": {
+        "year": 1792,
+        "note": "New Constitution boom"
+      },
+      "low": {
+        "year": 1808,
+        "note": "Embargo, War of 1812"
+      }
+    },
+    {
+      "number": 3,
+      "kind": "past",
+      "innovation": {
+        "level": "MODERATE*",
+        "note": "Cotton gin, steamboat"
+      },
+      "goodFeelings": {
+        "year": 1818,
+        "note": "Era of Good Feelings"
+      },
+      "peak": {
+        "year": 1823,
+        "note": "One-party calm",
+        "strength": "STRONG"
+      },
+      "low": {
+        "year": 1838,
+        "note": "Panic of 1837",
+        "strength": "STRONG*"
+      }
+    },
+    {
+      "number": 4,
+      "kind": "past",
+      "innovation": {
+        "level": "MODERATE",
+        "note": "Canals, steam"
+      },
+      "goodFeelings": {
+        "year": 1848,
+        "note": "Manifest Destiny"
+      },
+      "peak": {
+        "year": 1853,
+        "note": "Gold rush, railroads",
+        "strength": "STRONG"
+      },
+      "low": {
+        "year": 1862,
+        "note": "Civil War",
+        "strength": "VERY STRONG*"
+      }
+    },
+    {
+      "number": 5,
+      "kind": "past",
+      "innovation": {
+        "level": "VERY HIGH",
+        "note": "Rail, telegraph"
+      },
+      "goodFeelings": {
+        "year": 1869,
+        "note": "Union victory, rail"
+      },
+      "peak": {
+        "year": 1872,
+        "note": "Postwar rail boom",
+        "strength": "VERY WEAK"
+      },
+      "low": {
+        "year": 1886,
+        "note": "Long Depression",
+        "strength": "STRONG"
+      }
+    },
+    {
+      "number": 6,
+      "kind": "past",
+      "innovation": {
+        "level": "HIGH",
+        "note": "Phone, steel"
+      },
+      "goodFeelings": {
+        "year": 1895,
+        "note": "Recovery (fully by 1897)"
+      },
+      "peak": {
+        "year": 1900,
+        "note": "Progressive Era",
+        "strength": "STRONG"
+      },
+      "low": {
+        "year": 1914,
+        "note": "WWI, 1920 slump",
+        "strength": "WEAK"
+      }
+    },
+    {
+      "number": 7,
+      "kind": "past",
+      "innovation": {
+        "level": "VERY HIGH",
+        "note": "Electricity, cars"
+      },
+      "goodFeelings": {
+        "year": 1923,
+        "note": "Roaring Twenties"
+      },
+      "peak": {
+        "year": 1928,
+        "note": "1920s boom",
+        "strength": "WEAK"
+      },
+      "low": {
+        "year": 1946,
+        "note": "Depression, WWII",
+        "strength": "VERY STRONG"
+      }
+    },
+    {
+      "number": 8,
+      "kind": "past",
+      "innovation": {
+        "level": "HIGH",
+        "note": "TV, jets"
+      },
+      "goodFeelings": {
+        "year": 1959,
+        "note": "The 1950s"
+      },
+      "peak": {
+        "year": 1965,
+        "note": "Postwar golden age",
+        "strength": "VERY STRONG"
+      },
+      "low": {
+        "year": 1984,
+        "note": "Stagflation",
+        "strength": "VERY WEAK"
+      }
+    },
+    {
+      "number": 9,
+      "kind": "past",
+      "innovation": {
+        "level": "HIGH",
+        "note": "Computers, internet"
+      },
+      "goodFeelings": {
+        "year": 1996,
+        "note": "Cold War ends, tech"
+      },
+      "peak": {
+        "year": 2002,
+        "note": "Dot-com / housing",
+        "strength": "WEAK"
+      },
+      "low": {
+        "year": 2021,
+        "note": "2008, polarization, COVID",
+        "strength": "STRONG"
+      }
+    },
+    {
+      "number": 10,
+      "kind": "next",
+      "innovation": {
+        "level": "VERY HIGH",
+        "note": "AI, new tech (assumed)"
+      },
+      "goodFeelings": {
+        "year": 2033,
+        "note": "Predicted upswing",
+        "badge": "NEXT"
+      },
+      "peak": {
+        "year": 2040,
+        "note": "Predicted rebuild",
+        "strength": "LIKELY VERY STRONG"
+      },
+      "low": {
+        "year": 2069,
+        "note": null,
+        "strength": "LIKELY VERY WEAK"
+      }
+    },
+    {
+      "number": 11,
+      "kind": "later",
+      "innovation": {
+        "level": "HIGH*",
+        "note": null
+      },
+      "goodFeelings": {
+        "year": 2089,
+        "note": null
+      },
+      "peak": {
+        "year": 2098,
+        "note": "Predicted",
+        "strength": "MAYBE WEAK"
+      },
+      "low": {
+        "year": 2129,
+        "note": null,
+        "strength": "MAYBE STRONG"
+      }
+    }
+  ],
+  "scenarios": {
+    "intro": "The table above assumes very high innovation for the next cycle and high after that. Nobody knows how fast technology will move, AI included, so here is the next cycle under each innovation level. White is the main forecast, light gray the next most likely, and darker gray the least likely. The cycle after it starts from wherever each scenario ends and assumes high innovation, the most common level historically.",
+    "nextHeading": {
+      "label": "Next cycle",
+      "strength": "LIKELY VERY STRONG"
+    },
+    "afterHeading": {
+      "label": "Cycle after (high?)",
+      "strength": "MAYBE WEAK"
+    },
+    "rows": [
+      {
+        "level": "VERY HIGH",
+        "note": "Technologies such as AI (likely the chief among them), fusion, quantum computing, robotics, medicine (already showing in mRNA vaccines, GLP-1 drugs and gene therapy) or something not yet foreseen live up to the hype and truly transform society, like railroads or electricity did",
+        "next": {
+          "low": 2021,
+          "goodFeelings": 2033,
+          "peak": 2040
+        },
+        "after": {
+          "low": 2069,
+          "goodFeelings": 2089,
+          "peak": 2098
+        }
+      },
+      {
+        "level": "HIGH",
+        "note": "AI proves as transformative as computers, the internet and TV: huge changes, but the normal pace of the last century. Many experts expect AI to exceed that",
+        "next": {
+          "low": 2027,
+          "goodFeelings": 2043,
+          "peak": 2051
+        },
+        "after": {
+          "low": 2081,
+          "goodFeelings": 2100,
+          "peak": 2110
+        }
+      },
+      {
+        "level": "MODERATE",
+        "note": "Progress across all fields slows to the pace of the canal era (1823–53), the slowest in 200 years. Very unlikely: advances already under way in AI, medicine and other fields exceed that pace, so it would likely take a civilization-scale setback, such as nuclear war",
+        "next": {
+          "low": 2032,
+          "goodFeelings": 2051,
+          "peak": 2061
+        },
+        "after": {
+          "low": 2091,
+          "goodFeelings": 2110,
+          "peak": 2120
+        }
+      }
+    ],
+    "note": [
+      {
+        "text": "Could innovation be even higher?",
+        "strong": true
+      },
+      {
+        "text": " Possibly, if AI far outruns every past technology. But the model then puts the recent low around 2015 and the next good feelings around 2024, and neither matches what actually happened: the worst disorder came in 2020–21, and 2024 was not an era of good feelings. So an \"extremely high\" scenario already looks unlikely."
+      }
+    ]
+  },
+  "footnotes": [
+    [
+      {
+        "text": "Strength tags:",
+        "strong": true
+      },
+      {
+        "text": " four steps from very weak to very strong, combining type and the gap before. For lows, strong means deep and severe. * marks an exception to the alternation. Tags are judgement calls."
+      }
+    ],
+    [
+      {
+        "text": "Innovation",
+        "strong": true
+      },
+      {
+        "text": " is for the climb into that row's peak. LOW*, MODERATE* and HIGH* are assumptions (rows 1–3 projected backward with the Low tier added for the pre-industrial era; row 11 a placeholder)."
+      }
+    ],
+    [
+      {
+        "text": "Fits ~84% of the variation between past highs, but rests on only six gaps. Dates before 1823 (rows 1–2) are projected backward, before the model's data begin."
+      }
+    ]
+  ],
+  "fullCycle": {
+    "title": "The Full Cycle, 2020–2069",
+    "intro": "One full turn of the wobble, from the 2021 low through the predicted 2040 peak to the next low around 2069, in three-year windows. Each window is matched to the same phase of all eight past cycles, scaled to each cycle's length, so one window may cover only one or two years in a short past cycle. Bold dates are the main forecast. Each carries ±2 years, since past turns usually landed within about two to three years of the model. The summary describes what those matching years had in common; \"match\" shows whether they agree on direction and \"variance\" how much their intensity differed.",
+    "matchKey": "Climb matched to: 1984→2002 · 1946→1965 · 1914→1928 · 1886→1900 · 1862→1872 · 1838→1853 · 1808→1823 · 1775→1792. Descent matched to: 2002→2021 · 1965→1984 · 1928→1946 · 1900→1914 · 1872→1886 · 1853→1862 · 1823→1838 · 1792→1808.",
+    "shockNote": [
+      {
+        "text": "When shocks line up with the cycle.",
+        "strong": true
+      },
+      {
+        "text": " A bad shock that lands during a low, like a pandemic amid deep division, can feel far worse than the same shock in calmer times, and for many people it becomes one of the worst memories of their lives. Because deep lows come only once or twice in a lifetime, these stretches stand out. The reverse holds too: a lucky break during the good-feelings years, like the end of a war or a great boom, can become one of the best memories someone has."
+      }
+    ],
+    "phases": [
+      {
+        "title": "Climbing out of the last low",
+        "windows": [
+          {
+            "years": "2020–22",
+            "name": "The Trough",
+            "variance": "high",
+            "phase": "Low",
+            "match": "mixed",
+            "summary": "Usually the low point of the cycle: division and disorder peak and trust in the old order nears its bottom. Whatever outside shocks arrive (wars, financial panics, epidemics) tend to hit hardest here, because a divided society reacts to them with conflict rather than unity. A shock in this window can feel like one of the worst times in a person's life. Intensity varies enormously, and in the most recent cycle the model's low ran a few years late, when recovery was already under way.",
+            "varianceReason": "from war and panic (1775, 1837, 1862) to a cycle already recovering (1983–85).",
+            "matches": [
+              {
+                "years": "1983–85",
+                "what": "Recovery from the early-80s recession; peak Cold War tension"
+              },
+              {
+                "years": "1945–47",
+                "what": "World War II ends; strikes, inflation, Cold War begins"
+              },
+              {
+                "years": "1913–15",
+                "what": "Recession; World War I breaks out in Europe"
+              },
+              {
+                "years": "1885–87",
+                "what": "Haymarket and a wave of labor unrest"
+              },
+              {
+                "years": "1861–63",
+                "what": "Civil War"
+              },
+              {
+                "years": "1837–39",
+                "what": "Panic of 1837 and depression"
+              },
+              {
+                "years": "1807–09",
+                "what": "The Embargo cripples trade"
+              },
+              {
+                "years": "1774–76",
+                "what": "The Revolution begins; Declaration of Independence"
+              }
+            ]
+          },
+          {
+            "years": "2023–25",
+            "name": "The Thaw",
+            "variance": "high",
+            "phase": "Rising from the low",
+            "match": "mixed",
+            "summary": "The worst often passes, though it may not feel like it yet. In many cycles the tide starts to turn as division eases, though anxiety lingers and any conflict or slump still under way may not have lifted yet.",
+            "varianceReason": "some cycles turn decisively (Saratoga, Gettysburg) while others drift into new conflict (Korea, World War I).",
+            "matches": [
+              {
+                "years": "1986–88",
+                "what": "Steady growth; Iran-Contra; 1987 crash; Cold War thaw"
+              },
+              {
+                "years": "1948–50",
+                "what": "Truman's upset win, Marshall Plan; Korean War begins"
+              },
+              {
+                "years": "1915–17",
+                "what": "War orders boom; the US enters World War I"
+              },
+              {
+                "years": "1887–89",
+                "what": "A quieter interlude; Interstate Commerce Act"
+              },
+              {
+                "years": "1863–64",
+                "what": "Gettysburg; the war turns"
+              },
+              {
+                "years": "1840–41",
+                "what": "Slump drags on; Harrison dies in office"
+              },
+              {
+                "years": "1810–11",
+                "what": "Tensions build toward the War of 1812"
+              },
+              {
+                "years": "1777–79",
+                "what": "Saratoga and the French alliance; Valley Forge"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "The road to the 2040 peak",
+        "windows": [
+          {
+            "years": "2026–28",
+            "name": "The Exhale",
+            "variance": "high",
+            "phase": "Rising from the low",
+            "match": "strong",
+            "summary": "Catching a breath. The division and exhaustion of the low start to ease as the cycle turns, driven by the steady change in who holds the majority, not by any single event. How hard the low felt varies: when outside shocks happened to land in it (a war, a pandemic), it felt far worse, but the easing comes either way. People tend to be tired and want calm, and voters often reward whoever promises to settle things down, like Harding's \"return to normalcy\" after World War I and the 1918 flu, the closest parallel to the post-COVID years, or Eisenhower ending Korea. Grievances at home are still raw, and sometimes the fight just moves into politics, as in the bitter Reconstruction battles of 1866. Calls for bigger change get louder here, with energetic advocates and early wins, but they usually lack a broad, lasting majority behind them for now.",
+            "varianceReason": "from a true emergency (Revolution, Civil War, 1918 flu) to a mild slump and sour mood (1989–91).",
+            "matches": [
+              {
+                "years": "1989–91",
+                "what": "Berlin Wall falls, USSR collapses, Gulf War won, but recession"
+              },
+              {
+                "years": "1951–53",
+                "what": "Korean stalemate to armistice; Eisenhower elected; Red Scare"
+              },
+              {
+                "years": "1918–19",
+                "what": "World War I ends amid the flu pandemic; strikes and a Red Scare"
+              },
+              {
+                "years": "1890–91",
+                "what": "Frontier closed, Wounded Knee, Populist Party forms"
+              },
+              {
+                "years": "1865–66",
+                "what": "Civil War ends, Lincoln killed, Reconstruction fights"
+              },
+              {
+                "years": "1842–44",
+                "what": "The long slump ends; Polk elected on expansion"
+              },
+              {
+                "years": "1812–14",
+                "what": "War of 1812; Washington burned; Treaty of Ghent"
+              },
+              {
+                "years": "1779–81",
+                "what": "The Revolution's darkest years, then Yorktown"
+              }
+            ]
+          },
+          {
+            "years": "2029–31",
+            "name": "The Turn",
+            "variance": "medium",
+            "phase": "Rising",
+            "match": "strong",
+            "summary": "Frustration tends to turn into a push for change. The calls for change heard in The Exhale usually win broad majority support here, and reform starts to take real shape: in most cycles voters turn against the old guard, new movements or parties gain ground, and signs of recovery or a fresh start begin to appear. The timing varies; in 1892–93 a panic struck instead.",
+            "varianceReason": "most cycles recover, but a few were hit by panics or slumps (1784, 1893).",
+            "matches": [
+              {
+                "years": "1992–93",
+                "what": "A sour 1992 (LA riots, Perot), then a new administration and the first web browser"
+              },
+              {
+                "years": "1954–56",
+                "what": "Brown v. Board, McCarthy falls, booming economy, Interstate Highway Act"
+              },
+              {
+                "years": "1920–21",
+                "what": "Sharp slump, Prohibition, women vote; Harding's \"normalcy\""
+              },
+              {
+                "years": "1892–93",
+                "what": "Homestead strike, Populist surge, Panic of 1893"
+              },
+              {
+                "years": "1866–67",
+                "what": "Reconstruction Acts; Alaska bought"
+              },
+              {
+                "years": "1844–46",
+                "what": "Expansion fever: Texas, Oregon, war with Mexico"
+              },
+              {
+                "years": "1814–16",
+                "what": "Peace with Britain, victory at New Orleans, Monroe elected"
+              },
+              {
+                "years": "1782–84",
+                "what": "Peace and independence won; postwar slump"
+              }
+            ]
+          },
+          {
+            "years": "2032–34",
+            "name": "The Bright Years",
+            "variance": "medium",
+            "phase": "Good feelings",
+            "match": "strong",
+            "summary": "Usually the best-feeling stretch, and good news here tends to feel even better: these are often the years people remember most fondly. In most cycles things are visibly improving and people grow more hopeful about the future: the Era of Good Feelings itself, California gold, the transcontinental railroad, the Roaring Twenties, the 1950s suburbs, the dawn of the web. Politics still churns. In two older cycles the good feelings arrived late in the window (1787, 1896).",
+            "varianceReason": "mostly hopeful, but two cycles were still in hard times early in the window (1785–86, 1894–95).",
+            "matches": [
+              {
+                "years": "1994–96",
+                "what": "Strong economy; the web takes off"
+              },
+              {
+                "years": "1957–59",
+                "what": "Suburban prosperity and NASA, despite the Sputnik jolt"
+              },
+              {
+                "years": "1922–24",
+                "what": "The Roaring Twenties begin; radio and cars"
+              },
+              {
+                "years": "1894–96",
+                "what": "Depression and the Pullman strike, ending in the 1896 realignment"
+              },
+              {
+                "years": "1868–69",
+                "what": "Grant elected; transcontinental railroad completed"
+              },
+              {
+                "years": "1847–48",
+                "what": "Victory in Mexico, California gold, Seneca Falls"
+              },
+              {
+                "years": "1817–18",
+                "what": "The Era of Good Feelings; Erie Canal begun"
+              },
+              {
+                "years": "1785–87",
+                "what": "Shays' Rebellion, then the Constitutional Convention"
+              }
+            ],
+            "highlight": "goodFeelings"
+          },
+          {
+            "years": "2035–37",
+            "name": "The Climb",
+            "variance": "low",
+            "phase": "Climbing to peak",
+            "match": "strong",
+            "summary": "Prosperity and momentum. Usually one of the most confident stretches of the cycle: the economy is strong, big projects get finished and the country feels it is going somewhere. That confidence also brings livelier debates over values (the Missouri Compromise, the Scopes trial, the 1990s culture wars). The one notable exception is 1819, when a financial panic briefly interrupted the good years.",
+            "varianceReason": "consistently prosperous; 1819 is the main exception.",
+            "matches": [
+              {
+                "years": "1997–99",
+                "what": "Stock boom, budget surplus, impeachment, Y2K jitters"
+              },
+              {
+                "years": "1960–62",
+                "what": "New Frontier, space race, Cuban Missile Crisis"
+              },
+              {
+                "years": "1924–26",
+                "what": "Boom times, Scopes trial, Florida land bubble bursts"
+              },
+              {
+                "years": "1896–98",
+                "what": "Recovery and victory in the Spanish–American War"
+              },
+              {
+                "years": "1869–70",
+                "what": "The railroad links the nation; 15th Amendment"
+              },
+              {
+                "years": "1849–51",
+                "what": "Gold Rush; Compromise of 1850"
+              },
+              {
+                "years": "1819–21",
+                "what": "Panic of 1819, Missouri Compromise, Monroe unopposed"
+              },
+              {
+                "years": "1788–89",
+                "what": "Constitution ratified; Washington inaugurated"
+              }
+            ]
+          },
+          {
+            "years": "2038–40",
+            "name": "The Summit",
+            "variance": "medium",
+            "phase": "Peak",
+            "match": "strong",
+            "summary": "Near the top. The most has been built and confidence is at its height, with landmark achievements (the Monroe Doctrine, the Civil Rights Act, the transcontinental boom). A new generation starts to question the settlement, and in several cycles a reversal followed within a few years (1873, 1929, 2008).",
+            "varianceReason": "prosperity is consistent; what varies is how big the surrounding events were.",
+            "matches": [
+              {
+                "years": "2000–02",
+                "what": "Dot-com bust, 9/11, post-9/11 unity"
+              },
+              {
+                "years": "1963–65",
+                "what": "Civil Rights and Voting Rights Acts, Medicare; JFK killed; Vietnam escalates"
+              },
+              {
+                "years": "1927–28",
+                "what": "Lindbergh; the bull market at its height"
+              },
+              {
+                "years": "1899–1900",
+                "what": "Prosperity; McKinley re-elected"
+              },
+              {
+                "years": "1871–72",
+                "what": "Gilded Age boom; Chicago Fire; Tweed scandal"
+              },
+              {
+                "years": "1851–53",
+                "what": "Railroad and gold boom; Uncle Tom's Cabin"
+              },
+              {
+                "years": "1821–23",
+                "what": "One-party calm; Monroe Doctrine"
+              },
+              {
+                "years": "1790–92",
+                "what": "Hamilton's finance plan, Bill of Rights, boom"
+              }
+            ],
+            "highlight": "peak"
+          }
+        ]
+      },
+      {
+        "title": "The descent to the next low",
+        "windows": [
+          {
+            "years": "2041–43",
+            "name": "The Afterglow",
+            "variance": "high",
+            "phase": "Just past the peak",
+            "match": "strong",
+            "summary": "Good times often linger, but the first cracks tend to appear: a sudden financial shock in some cycles, new divisions or a divisive political turn in others.",
+            "varianceReason": "some cycles crash quickly (1873, 1929); others simply start to divide.",
+            "matches": [
+              {
+                "years": "2003–04",
+                "what": "Iraq War; housing boom"
+              },
+              {
+                "years": "1966–67",
+                "what": "Great Society, Vietnam escalates, urban riots"
+              },
+              {
+                "years": "1929–30",
+                "what": "The crash; the Depression begins"
+              },
+              {
+                "years": "1900–01",
+                "what": "Prosperity; McKinley assassinated"
+              },
+              {
+                "years": "1872–73",
+                "what": "Panic of 1873"
+              },
+              {
+                "years": "1853–54",
+                "what": "Kansas–Nebraska Act reopens slavery"
+              },
+              {
+                "years": "1824–25",
+                "what": "The \"corrupt bargain\" election"
+              },
+              {
+                "years": "1793–94",
+                "what": "Fights over the French Revolution; Whiskey Rebellion"
+              }
+            ]
+          },
+          {
+            "years": "2044–46",
+            "name": "The Questioning",
+            "variance": "high",
+            "phase": "Descending",
+            "match": "strong",
+            "summary": "Trust in leadership tends to fall. Scandal, failure or upheaval often lead a younger generation to challenge the old order, and parties may fracture or realign.",
+            "varianceReason": "from a deep depression (1930–32) to reform-minded prosperity (1902–03).",
+            "matches": [
+              {
+                "years": "2005–06",
+                "what": "Katrina; Iraq turns sour"
+              },
+              {
+                "years": "1968–69",
+                "what": "Assassinations, riots, Nixon elected"
+              },
+              {
+                "years": "1930–32",
+                "what": "The Depression deepens"
+              },
+              {
+                "years": "1902–03",
+                "what": "Muckrakers, coal strike, trust-busting"
+              },
+              {
+                "years": "1874–75",
+                "what": "Depression"
+              },
+              {
+                "years": "1854–55",
+                "what": "Know-Nothings; Bleeding Kansas"
+              },
+              {
+                "years": "1825–26",
+                "what": "Partisan revival under J. Q. Adams"
+              },
+              {
+                "years": "1794–95",
+                "what": "The Jay Treaty fight"
+              }
+            ]
+          },
+          {
+            "years": "2047–49",
+            "name": "The Strain",
+            "variance": "high",
+            "phase": "Descending",
+            "match": "strong",
+            "summary": "Institutions often seem not to work: financial shocks, bitter elections and a sense of drift. Some cycles answer with bold reform attempts (Progressive trust-busting, the New Deal).",
+            "varianceReason": "financial collapse in some cycles, mostly political strain in others.",
+            "matches": [
+              {
+                "years": "2007–08",
+                "what": "The financial crisis"
+              },
+              {
+                "years": "1970–71",
+                "what": "Kent State, inflation, end of the gold link"
+              },
+              {
+                "years": "1932–34",
+                "what": "Depression bottom; the New Deal"
+              },
+              {
+                "years": "1903–04",
+                "what": "Progressive reform"
+              },
+              {
+                "years": "1875–76",
+                "what": "Depression; the disputed 1876 election"
+              },
+              {
+                "years": "1855–56",
+                "what": "Bleeding Kansas; Sumner caned"
+              },
+              {
+                "years": "1827–28",
+                "what": "\"Tariff of Abominations\"; Jackson elected"
+              },
+              {
+                "years": "1796–97",
+                "what": "Bitter partisanship; the XYZ affair looms"
+              }
+            ]
+          },
+          {
+            "years": "2050–52",
+            "name": "The Reformers",
+            "variance": "medium",
+            "phase": "Descending",
+            "match": "strong",
+            "summary": "Outsiders and reformers tend to push back, promising to fix a broken system, and the backlash against them is often just as strong.",
+            "varianceReason": "reforms and backlash appear in most cycles, though their scale differs.",
+            "matches": [
+              {
+                "years": "2009–10",
+                "what": "Obama, the ACA, the Tea Party"
+              },
+              {
+                "years": "1972–73",
+                "what": "Watergate; oil shock"
+              },
+              {
+                "years": "1934–35",
+                "what": "Social Security and the New Deal"
+              },
+              {
+                "years": "1905–06",
+                "what": "Pure Food and Drug Act"
+              },
+              {
+                "years": "1877–78",
+                "what": "End of Reconstruction; Great Railroad Strike"
+              },
+              {
+                "years": "1856–57",
+                "what": "Dred Scott; Panic of 1857"
+              },
+              {
+                "years": "1828–29",
+                "what": "Jackson elected"
+              },
+              {
+                "years": "1798–99",
+                "what": "Alien and Sedition Acts"
+              }
+            ]
+          },
+          {
+            "years": "2053–55",
+            "name": "The Malaise",
+            "variance": "medium",
+            "phase": "Descending",
+            "match": "strong",
+            "summary": "Often a sour, stuck mood: slow recoveries, renewed financial scares and bitter deadlock.",
+            "varianceReason": "most cycles feel stuck; a few saw sharp new panics (1857, 1907).",
+            "matches": [
+              {
+                "years": "2011–12",
+                "what": "Slow recovery, Occupy, debt-ceiling fights"
+              },
+              {
+                "years": "1974–75",
+                "what": "Nixon resigns; recession; Saigon falls"
+              },
+              {
+                "years": "1936–37",
+                "what": "The 1937 recession; court-packing fight"
+              },
+              {
+                "years": "1906–07",
+                "what": "Panic of 1907"
+              },
+              {
+                "years": "1878–79",
+                "what": "Depression lifts slowly"
+              },
+              {
+                "years": "1857–58",
+                "what": "Panic of 1857; Lincoln–Douglas debates"
+              },
+              {
+                "years": "1830–31",
+                "what": "Bank War and nullification brewing"
+              },
+              {
+                "years": "1799–1800",
+                "what": "The bitter election of 1800"
+              }
+            ]
+          },
+          {
+            "years": "2056–58",
+            "name": "The Drift",
+            "variance": "medium",
+            "phase": "Descending",
+            "match": "mixed",
+            "summary": "Divisions tend to harden while institutions limp along, and a sense often grows that a bigger reckoning is coming.",
+            "varianceReason": "most cycles harden into gridlock; 1801–02 was calm.",
+            "matches": [
+              {
+                "years": "2012–14",
+                "what": "Polarization and gridlock"
+              },
+              {
+                "years": "1975–77",
+                "what": "Stagflation; Carter elected"
+              },
+              {
+                "years": "1938–39",
+                "what": "Recession; war in Europe"
+              },
+              {
+                "years": "1908–09",
+                "what": "Taft; Progressive split brewing"
+              },
+              {
+                "years": "1880–81",
+                "what": "Garfield assassinated"
+              },
+              {
+                "years": "1858–59",
+                "what": "John Brown's raid"
+              },
+              {
+                "years": "1831–32",
+                "what": "Bank War; nullification crisis"
+              },
+              {
+                "years": "1801–02",
+                "what": "A calm start under Jefferson"
+              }
+            ]
+          },
+          {
+            "years": "2059–61",
+            "name": "The Fracture",
+            "variance": "high",
+            "phase": "Descending",
+            "match": "mixed",
+            "summary": "Politics often breaks apart: insurgent movements, party splits and polarizing elections. This is the mirror of the good-feelings years: about two-thirds of the way down, things are falling fastest and are clearly worse than people remember, so bitterness tends to peak here. A few cycles stayed calmer.",
+            "varianceReason": "from secession (1860) to the Louisiana Purchase (1803).",
+            "matches": [
+              {
+                "years": "2014–16",
+                "what": "Ferguson; insurgent campaigns"
+              },
+              {
+                "years": "1977–79",
+                "what": "\"Malaise,\" inflation, Iran hostage crisis"
+              },
+              {
+                "years": "1940–41",
+                "what": "War looms; Pearl Harbor"
+              },
+              {
+                "years": "1909–10",
+                "what": "Republican split"
+              },
+              {
+                "years": "1881–82",
+                "what": "Reform after Garfield"
+              },
+              {
+                "years": "1859–60",
+                "what": "Lincoln elected; secession begins"
+              },
+              {
+                "years": "1833–34",
+                "what": "Bank War"
+              },
+              {
+                "years": "1802–04",
+                "what": "The Louisiana Purchase"
+              }
+            ]
+          },
+          {
+            "years": "2062–64",
+            "name": "The Reckoning",
+            "variance": "high",
+            "phase": "Descending",
+            "match": "strong",
+            "summary": "The crisis tends to come into the open: tensions boil over into a dramatic election, a party split or outright conflict. With things still heading down, the anger from The Fracture rarely cools.",
+            "varianceReason": "from world war (1942–43) to a duel and scandals (1804–05).",
+            "matches": [
+              {
+                "years": "2016–18",
+                "what": "A polarizing election and its fallout"
+              },
+              {
+                "years": "1979–81",
+                "what": "Inflation peaks; Iran; Reagan elected"
+              },
+              {
+                "years": "1942–43",
+                "what": "World War II"
+              },
+              {
+                "years": "1911–12",
+                "what": "The Bull Moose split"
+              },
+              {
+                "years": "1883–84",
+                "what": "Depression of the 1880s"
+              },
+              {
+                "years": "1860",
+                "what": "Secession"
+              },
+              {
+                "years": "1834–35",
+                "what": "Bank War; Jackson censured"
+              },
+              {
+                "years": "1804–05",
+                "what": "The Burr–Hamilton duel"
+              }
+            ]
+          },
+          {
+            "years": "2065–67",
+            "name": "The Brink",
+            "variance": "high",
+            "phase": "Approaching the low",
+            "match": "strong",
+            "summary": "Often the most divided and disordered stretch of the descent, with trust near its lowest. Near the bottom, things are about as bad as most people can remember, and the fact that they are still getting worse certainly doesn't help the mood. Outside shocks that land here (wars, financial panics, epidemics) tend to deepen the splits rather than bring people together, and can become some of the darkest memories of a lifetime.",
+            "varianceReason": "from civil and world war to a deep recession.",
+            "matches": [
+              {
+                "years": "2018–20",
+                "what": "Peak culture wars; COVID; mass protests"
+              },
+              {
+                "years": "1981–83",
+                "what": "Deep recession"
+              },
+              {
+                "years": "1944–45",
+                "what": "World War II climax"
+              },
+              {
+                "years": "1912–13",
+                "what": "Recession; Wilson elected"
+              },
+              {
+                "years": "1884–85",
+                "what": "Recession"
+              },
+              {
+                "years": "1861",
+                "what": "Civil War begins"
+              },
+              {
+                "years": "1836–37",
+                "what": "Panic of 1837"
+              },
+              {
+                "years": "1806–07",
+                "what": "The Embargo"
+              }
+            ]
+          },
+          {
+            "years": "~2068–70",
+            "name": "Next low?",
+            "summary": "The predicted next low (~2069), likely a very weak (mild) one after a very strong high. The cycle would then begin again.",
+            "matches": []
+          }
+        ]
+      }
+    ],
+    "footer": "Model low 2021, predicted peak 2040, next low ~2069, each ±2 years. Assumes very high innovation for the climb and high innovation for the descent. Under the High or Moderate scenarios (page 1), everything after 2026 stretches later. Descriptions are judgement calls based on the past cycles, not certainties."
+  }
+}
