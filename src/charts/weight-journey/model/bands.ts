@@ -8,6 +8,7 @@ export const PALETTE = {
   deepViolet: [0x5a, 0x2d, 0x8f] as Rgb,
   violet: [0xb4, 0x8b, 0xe0] as Rgb,
   blue: [0x7f, 0xb2, 0xf0] as Rgb,
+  teal: [0x7b, 0xc9, 0xb4] as Rgb,
   green: [0x7b, 0xc9, 0x7b] as Rgb,
   yellow: [0xf2, 0xd9, 0x5c] as Rgb,
   orange: [0xf4, 0xa2, 0x59] as Rgb,
@@ -47,16 +48,16 @@ const DELTA_STOPS_KG: Stop[] = [
   { at: 4, color: PALETTE.deepRed },
 ];
 
-/** Health score: blue under 200, green around 210, yellow around 230, orange at 240, red beyond; violet when very low. */
+/** Health score: 160-190 violet to blue to blue-green, 190-220 green, 220-250 yellow, 250-280 orange, 280+ red into deep red. */
 const HEALTH_STOPS: Stop[] = [
-  { at: 160, color: PALETTE.deepViolet },
-  { at: 180, color: PALETTE.violet },
-  { at: 195, color: PALETTE.blue },
-  { at: 210, color: PALETTE.green },
-  { at: 230, color: PALETTE.yellow },
-  { at: 240, color: PALETTE.orange },
-  { at: 250, color: PALETTE.red },
-  { at: 275, color: PALETTE.deepRed },
+  { at: 160, color: PALETTE.violet },
+  { at: 175, color: PALETTE.blue },
+  { at: 190, color: PALETTE.teal },
+  { at: 205, color: PALETTE.green },
+  { at: 235, color: PALETTE.yellow },
+  { at: 265, color: PALETTE.orange },
+  { at: 280, color: PALETTE.red },
+  { at: 310, color: PALETTE.deepRed },
 ];
 
 const DEFAULT_TINT_ALPHA = 0.25;

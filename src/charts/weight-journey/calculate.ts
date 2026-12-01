@@ -22,7 +22,7 @@ export interface Muscle {
   /** pounds of muscle gained on this day */
   muscleDaily: number;
 
-  /** pounds of muscle gained from MUSCLE_START up to and including this day */
+  /** net pounds of muscle gained from training minus the age loss, up to and including this day */
   muscleTotal: number;
 }
 
@@ -186,37 +186,6 @@ export function addAverages<T extends DayWeight>(
     blended: round1(blended[index]),
     monthly: index >= windows.medium ? round1((blended[index] - blended[index - windows.medium]) / step) : null,
   }));
-}
-
-const MUSCLE_START = "2024-06-20";
-
-/** The muscle gain levels off at this many lb and never goes past it. */
-const MUSCLE_MAX = 35;
-
-/**
- * Days for the muscle still to gain to shrink to about 37% (1/e) of itself. 1030 puts the total at 20 lb on
- * 2026-11-10 and keeps the Oct 2024 numbers close to the old straight-ish line.
- */
-const MUSCLE_TIME_CONSTANT_DAYS = 1030;
-
-/** Total muscle gained `daysSinceStart` days after MUSCLE_START: climbs fastest at first, then flattens toward MUSCLE_MAX. */
-const muscleTotalAfter = (daysSinceStart: number) =>
-  MUSCLE_MAX * (1 - Math.exp(-daysSinceStart / MUSCLE_TIME_CONSTANT_DAYS));
-
-/** Estimated muscle gain: a curve that starts at MUSCLE_START and levels off at MUSCLE_MAX lb in the future. */
-export function addMuscle<T extends DayWeight>(days: T[]): (T & Muscle)[] {
-  const found = days.findIndex((dayRecord) => dayRecord.date >= MUSCLE_START);
-
-  // No day on or after the start date yet means no muscle gained yet.
-  const start = found === -1 ? days.length : found;
-
-  // Each day gains the difference between its total and the day before's.
-  return days.map((dayRecord, index) => {
-    const total = index < start ? 0 : muscleTotalAfter(index - start);
-    const before = index <= start ? 0 : muscleTotalAfter(index - 1 - start);
-
-    return { ...dayRecord, muscleDaily: total - before, muscleTotal: total };
-  });
 }
 
 export interface TargetPoint {

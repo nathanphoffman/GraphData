@@ -45,11 +45,11 @@ describe("deltaBand", () => {
 
 describe("healthBand", () => {
   it("is blue, green, yellow, orange then red as Health rises", () => {
-    expect(healthBand(195)).toEqual(PALETTE.blue);
-    expect(healthBand(210)).toEqual(PALETTE.green);
-    expect(healthBand(230)).toEqual(PALETTE.yellow);
-    expect(healthBand(240)).toEqual(PALETTE.orange);
-    expect(healthBand(250)).toEqual(PALETTE.red);
+    expect(healthBand(175)).toEqual(PALETTE.blue);
+    expect(healthBand(205)).toEqual(PALETTE.green);
+    expect(healthBand(235)).toEqual(PALETTE.yellow);
+    expect(healthBand(265)).toEqual(PALETTE.orange);
+    expect(healthBand(280)).toEqual(PALETTE.red);
     expect(healthBand(null)).toBeNull();
   });
 });

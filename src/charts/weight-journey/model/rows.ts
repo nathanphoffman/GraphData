@@ -1,7 +1,6 @@
 import {
   type Averages,
   addAverages,
-  addMuscle,
   type DayWeight,
   fillDays,
   type Muscle,
@@ -9,6 +8,7 @@ import {
   project,
 } from "../calculate";
 
+import { addMuscle } from "../muscle";
 import { FIT_AHEAD_DAYS, FIT_DAYS, MONTHS_PER_YEAR, SMOOTHING_DAYS } from "../constants";
 import { allAverage, completeAverage, last3, projectAll, recentRate, weightedAverage, yearly } from "./averages";
 import { addBloodPressure, healthOf, type Pressure_Reading } from "./bloodPressure";

@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
 import {
   addAverages,
-  addMuscle,
   projectTapering,
   taperToTotal,
 } from "../../../src/charts/weight-journey/calculate";
 
+import { addMuscle } from "../../../src/charts/weight-journey/muscle";
 import { buildAllTrend, buildSpread, taperCurve } from "../../../src/charts/weight-journey/model/curves";
 import type { WeightRow } from "../../../src/charts/weight-journey/model/rows";
 
@@ -30,30 +30,29 @@ describe("addAverages", () => {
 const MS_PER_DAY = 24 * 60 * 60 * 1000;
 
 describe("addMuscle", () => {
-  const dates = ["2024-06-18", "2024-06-19", "2024-06-20", "2024-06-21", "2024-06-22", "2024-06-23"];
-  const result = addMuscle(dates.map((date) => ({ date, weight: 200, estimated: false })));
+  const first = Date.UTC(2024, 5, 1);
+  const days = Array.from({ length: 2400 }, (_unused, index) => ({
+    date: new Date(first + index * MS_PER_DAY).toISOString().slice(0, 10),
+    weight: 200,
+    estimated: false,
+  }));
+  const result = addMuscle(days);
+  const totalOn = (date: string) => result.find((entry) => entry.date === date)?.muscleTotal;
 
-  it("gains nothing before the start date", () => {
-    expect(result[0].muscleTotal).toBe(0);
-    expect(result[1].muscleTotal).toBe(0);
+  it("starts slightly negative on the first training day, from the age loss alone", () => {
+    expect(result[0].muscleTotal).toBeCloseTo(-0.85, 1);
   });
 
-  it("gains less each day and the daily gains add up to the total", () => {
-    expect(result[3].muscleDaily).toBeGreaterThan(result[5].muscleDaily);
-    expect(result.reduce((total, entry) => total + entry.muscleDaily, 0)).toBeCloseTo(result[5].muscleTotal);
+  it("matches the net values (training gain minus age loss)", () => {
+    expect(totalOn("2025-12-01")).toBeCloseTo(22.14, 1);
+    expect(totalOn("2026-12-01")).toBeCloseTo(32.56, 1);
+    expect(totalOn("2028-06-15")).toBeCloseTo(39.44, 1);
   });
 
-  it("is about 20 lb on 2026-11-10 and stays under the 35 lb maximum", () => {
-    const first = Date.UTC(2024, 5, 20);
-    const days = Array.from({ length: 1500 }, (_unused, index) => ({
-      date: new Date(first + index * MS_PER_DAY).toISOString().slice(0, 10),
-      weight: 200,
-      estimated: false,
-    }));
-    const long = addMuscle(days);
+  it("daily gains add up to the total change since the first day", () => {
+    const summed = result.reduce((total, entry) => total + entry.muscleDaily, 0);
 
-    expect(long.find((entry) => entry.date === "2026-11-10")?.muscleTotal).toBeCloseTo(20, 0);
-    expect(long[long.length - 1].muscleTotal).toBeLessThan(35);
+    expect(summed + result[0].muscleTotal).toBeCloseTo(result[result.length - 1].muscleTotal);
   });
 });
 
