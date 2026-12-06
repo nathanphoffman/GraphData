@@ -27,7 +27,7 @@ export default function DifficultyDots({ value }: { value: number }) {
 
         {/* One full dot per whole difficulty point. */}
         {Array.from({ length: whole }, (_unused, index) => (
-          <span key={index} className="bestiary-dot bestiary-dot-full" />
+          <span key={`w${index}`} className="bestiary-dot bestiary-dot-full" />
         ))}
 
         {fraction > 0 && <span className="bestiary-dot" style={{ ["--fill" as string]: fraction }} />}

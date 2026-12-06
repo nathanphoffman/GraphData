@@ -30,7 +30,7 @@ function Story({ text }: { text: string }) {
       {/* Split keeps the matched subject as every other piece, so those pieces are the ones to bold. */}
       {text
         .split(SUBJECT_PATTERN)
-        .map((piece, index) => (STORY_SUBJECTS.includes(piece) ? <strong key={index}>{piece}</strong> : piece))}
+        .map((piece) => (STORY_SUBJECTS.includes(piece) ? <strong key={piece}>{piece}</strong> : piece))}
     </li>
   );
 }

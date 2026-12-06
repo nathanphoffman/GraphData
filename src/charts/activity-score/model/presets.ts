@@ -19,7 +19,7 @@ export const PRESET_ACTIVITIES: Preset[] = [
 ].sort((first, second) => first.name.localeCompare(second.name));
 
 /** The preset with exactly this name, if there is one. */
-export function findPreset(name: string): Preset | undefined {
+function findPreset(name: string): Preset | undefined {
   return PRESET_ACTIVITIES.find((preset) => preset.name === name);
 }
 

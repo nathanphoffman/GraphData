@@ -17,7 +17,10 @@ const DEFAULT_SETTINGS: Settings = {
 export function hasSavedSettings(): boolean {
   try {
     return localStorage.getItem(SETTINGS_STORAGE_KEY) !== null;
-  } catch {
+  } catch (problem) {
+    // Storage can be blocked, so treat the visitor as new.
+    console.warn("Could not check saved board game settings:", problem);
+
     return false;
   }
 }
@@ -36,7 +39,9 @@ export function loadSettings(): Settings {
       onlyMine: saved.onlyMine === true,
       search: typeof saved.search === "string" ? saved.search : "",
     };
-  } catch {
+  } catch (problem) {
+    console.warn("Could not read saved board game settings, using defaults:", problem);
+
     return DEFAULT_SETTINGS;
   }
 }
@@ -44,7 +49,8 @@ export function loadSettings(): Settings {
 export function saveSettings(settings: Settings) {
   try {
     localStorage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify(settings));
-  } catch {
+  } catch (problem) {
     // Storage can be blocked; the controls still work until the page closes.
+    console.warn("Could not save board game settings:", problem);
   }
 }

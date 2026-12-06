@@ -57,8 +57,8 @@ function SpreadBands({ spread }: { spread: NonNullable<Chart["spread"]> }) {
         ) => (
           <g key={series} className={`spread spread-${series}`}>
             {/* One shaded band between neighbouring curves. */}
-            {spread[series].bands.map((band, index) => (
-              <path key={index} d={band.d} className="spread-band" fillOpacity={band.opacity} />
+            {spread[series].bands.map((band) => (
+              <path key={band.d} d={band.d} className="spread-band" fillOpacity={band.opacity} />
             ))}
 
             <path d={spread[series].best} className="spread-best" />
@@ -108,8 +108,8 @@ export function WeightChart({ input, lines }: { input: ChartInput; lines: Lines 
       <Axes chart={chart} />
       <path d={chart.actual} className="line-actual" />
       {rangeDays <= DAYS_PER_YEAR &&
-        chart.measured.map((weighInDot, index) => (
-          <circle key={index} cx={weighInDot.x} cy={weighInDot.y} r={DOT_RADIUS} className="dot" />
+        chart.measured.map((weighInDot) => (
+          <circle key={`${weighInDot.x}-${weighInDot.y}`} cx={weighInDot.x} cy={weighInDot.y} r={DOT_RADIUS} className="dot" />
         ))}
 
       <path d={chart.avg3Fat} className="line-avg3-fat" />

@@ -225,8 +225,10 @@ function generatedRust(projectDir: string): string[] {
     return files.filter(
       (file) => file !== "" && existsSync(join(projectDir, file)) && isGenerated(join(projectDir, file)),
     );
-  } catch {
+  } catch (problem) {
     // not a git folder: nothing to look up
+    console.warn(`Skipping generated-file lookup in ${projectDir}:`, problem);
+
     return [];
   }
 }

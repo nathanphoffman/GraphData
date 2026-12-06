@@ -26,7 +26,13 @@ const live = call && {
   rankings: new Map((await call("GET", "/api/rankings")).data.rankings.map((ranking) => [ranking.id, ranking.items])),
   weights: (await call("GET", "/api/weights")).data,
   // Missing until the live site has the blood pressure routes.
-  pressure: (await call("GET", "/api/blood-pressure").catch(() => null))?.data,
+  pressure: (
+    await call("GET", "/api/blood-pressure").catch((problem) => {
+      console.warn("Live site has no blood pressure yet, skipping it:", problem.message);
+
+      return null;
+    })
+  )?.data,
 };
 
 /** The row with the later change time; the first one when they match. */

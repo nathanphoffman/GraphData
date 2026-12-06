@@ -17,7 +17,10 @@ function readPastedActivities(text: string): { activities: Activity[] } | { erro
     const activities = parseActivities(JSON.parse(text));
 
     return activities ? { activities } : { error: rejectionReason(text) };
-  } catch {
+  } catch (problem) {
+    // Bad pasted text is expected; any other error is a real bug and should not be hidden.
+    if (!(problem instanceof SyntaxError)) throw problem;
+
     return { error: "That is not valid JSON." };
   }
 }

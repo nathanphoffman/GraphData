@@ -6,6 +6,9 @@ import type { Item } from "./score/ranking_types";
 /** The key that adds the next feature row. */
 const ENTER_KEY = "Enter";
 
+/** One editable row; the id keeps React's list stable when rows are removed. */
+type FeatureRow = { id: number; text: string };
+
 /** A pop-up listing an item's planned features as editable rows; Save replaces the saved list, and rows left empty are dropped. */
 export function FeaturesModal({
   rankingId,
@@ -18,16 +21,18 @@ export function FeaturesModal({
   onClose: () => void;
   onSaved: () => Promise<void>;
 }) {
-  const [rows, setRows] = useState<string[]>(item.features?.length ? item.features : [""]);
+  const nextId = useRef(0);
+  const makeRow = (text: string): FeatureRow => ({ id: nextId.current++, text });
+  const [rows, setRows] = useState<FeatureRow[]>(() => (item.features?.length ? item.features : [""]).map(makeRow));
   const [message, setMessage] = useState("");
   const focusLast = useRef(false);
 
   const change = (index: number, text: string) =>
-    setRows(rows.map((row, rowIndex) => (rowIndex === index ? text : row)));
+    setRows(rows.map((row, rowIndex) => (rowIndex === index ? { ...row, text } : row)));
 
   const addRow = () => {
     focusLast.current = true;
-    setRows([...rows, ""]);
+    setRows([...rows, makeRow("")]);
   };
 
   const keys = (event: KeyboardEvent, index: number) => {
@@ -38,7 +43,7 @@ export function FeaturesModal({
   };
 
   const save = async () => {
-    const features = rows.map((row) => row.trim()).filter((row) => row !== "");
+    const features = rows.map((row) => row.text.trim()).filter((row) => row !== "");
 
     try {
       await callApi(`/api/rankings/${rankingId}/items/${encodeURIComponent(item.name)}/features`, "PUT", { features });
@@ -54,11 +59,9 @@ export function FeaturesModal({
       <h3>{item.name} · planned features</h3>
       <ul>
         {rows.map((row, index) => (
-          // Rows have no id of their own and are only added at the end or removed, so the position is the key.
-          // biome-ignore lint/suspicious/noArrayIndexKey: see above
-          <li key={index}>
+          <li key={row.id}>
             <input
-              value={row}
+              value={row.text}
               placeholder="Feature…"
               aria-label={`Feature ${index + 1}`}
               onChange={(changeEvent) => change(index, changeEvent.target.value)}

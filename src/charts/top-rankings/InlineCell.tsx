@@ -9,7 +9,7 @@ export const infoValue = (text: string) =>
   text.trim() === "" ? null : /^-?\d+(\.\d+)?$/.test(text.trim()) ? Number(text) : text.trim();
 
 /** The value to save for text typed into a column, or an Error saying what is wrong with it. */
-export function parseCell(column: Column, text: string): number | string | null {
+function parseCell(column: Column, text: string): number | string | null {
   if (column.weight === undefined) return infoValue(text);
 
   const number = Number(text);

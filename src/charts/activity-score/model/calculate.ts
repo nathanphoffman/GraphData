@@ -30,7 +30,7 @@ export function activityScore(activity: Activity): number {
 }
 
 /** How far a score sits outside 2 to 5, on a log scale (0 when inside). */
-export function distanceOutsideRange(score: number): number {
+function distanceOutsideRange(score: number): number {
   if (score < HEALTHY_LOW) return Math.log(HEALTHY_LOW / score);
 
   if (score > HEALTHY_HIGH) return Math.log(score / HEALTHY_HIGH);

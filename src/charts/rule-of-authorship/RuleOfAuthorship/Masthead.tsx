@@ -15,8 +15,8 @@ export default function Masthead({ model }: { model: RuleOfAuthorshipData }) {
       </div>
       <div className="auth-case-strip">
         {/* One example per item in the strip. */}
-        {model.caseStrip.map((item, index) => (
-          <span key={index}>
+        {model.caseStrip.map((item) => (
+          <span key={item.map((part) => part.text).join("")}>
             <Inline parts={item} />
           </span>
         ))}

@@ -59,7 +59,7 @@ function checkLoginAllowed() {
 }
 
 /** The username for the request's session cookie, or null when not logged in. */
-export function currentUser(request) {
+function currentUser(request) {
   const token = getCookie(request, "session");
 
   if (!token) return null;

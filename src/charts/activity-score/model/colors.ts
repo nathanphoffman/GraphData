@@ -28,7 +28,7 @@ function hexToChannels(hex: string): number[] {
 }
 
 /** Blend two hex colours; 0 gives the first, 1 gives the second. */
-export function mixColors(first: string, second: string, amount: number): string {
+function mixColors(first: string, second: string, amount: number): string {
   const from = hexToChannels(first);
   const to = hexToChannels(second);
   const mixed = from.map((channel, index) => Math.round(channel + (to[index] - channel) * amount));

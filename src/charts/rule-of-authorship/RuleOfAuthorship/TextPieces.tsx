@@ -5,16 +5,16 @@ export function Inline({ parts }: { parts: Segment[] }) {
   return (
     <>
       {/* Plain text stays as is; parts with an owner get a coloured label. */}
-      {parts.map((part, index) => {
+      {parts.map((part) => {
         if (part.owner) {
           return (
-            <span key={index} className={`auth-tag auth-owner-${part.owner}`}>
+            <span key={part.text} className={`auth-tag auth-owner-${part.owner}`}>
               {part.text}
             </span>
           );
         }
 
-        return part.strong ? <strong key={index}>{part.text}</strong> : <span key={index}>{part.text}</span>;
+        return part.strong ? <strong key={part.text}>{part.text}</strong> : <span key={part.text}>{part.text}</span>;
       })}
     </>
   );
