@@ -85,7 +85,7 @@ export function fluxLabel(flux: number): string {
   return FLUX_BANDS.find((band) => flux <= band.limit)?.label ?? "volatile";
 }
 
-/** Rows of the brief's section 5, from the lowest score up. The first row whose limit is above the score wins. */
+/** Score labels, from the lowest score up. The first row whose limit is above the score wins. */
 const SCORE_LABELS = [
   { limit: 1, label: "unhealthy (depressed)" },
   { limit: 1.75, label: "poor" },
@@ -99,7 +99,7 @@ const SCORE_LABELS = [
   { limit: Number.POSITIVE_INFINITY, label: "unhealthy (angry, over-stressed)" },
 ];
 
-/** Plain-words label for a geometric score. The brief gives points, so the cut-offs sit halfway between them. */
+/** Plain-words label for a geometric score. The labels are given at single points, so the cut-offs sit halfway between them. */
 export function scoreLabel(score: number): string {
   return SCORE_LABELS.find((row) => score < row.limit)?.label ?? "unhealthy";
 }

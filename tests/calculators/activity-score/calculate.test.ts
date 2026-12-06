@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { editScoring, renameActivity } from "../../../src/charts/activity-score/model/presets";
+import { editScoring, PRESET_ACTIVITIES, renameActivity } from "../../../src/charts/activity-score/model/presets";
 import {
   activityScore,
   dayResults,
@@ -79,5 +79,30 @@ describe("overallLabel", () => {
     expect(overallLabel(2.5)).toBe("unhealthy");
     expect(overallLabel(-2.5)).toBe("unhealthy");
     expect(overallLabel(0.9)).toBe("ok");
+  });
+});
+
+describe("preset list", () => {
+  it("has no repeated names, which would make the dropdown ambiguous", () => {
+    const names = PRESET_ACTIVITIES.map((preset) => preset.name);
+
+    expect(new Set(names).size).toBe(names.length);
+  });
+
+  it("keeps every preset's four ratings inside the 1 to 5 range", () => {
+    for (const { effort, socialness, disconnection, stress } of PRESET_ACTIVITIES) {
+      for (const rating of [effort, socialness, disconnection, stress]) {
+        expect(rating).toBeGreaterThanOrEqual(1);
+        expect(rating).toBeLessThanOrEqual(5);
+      }
+    }
+  });
+});
+
+describe("preset order", () => {
+  it("lists presets A to Z", () => {
+    const names = PRESET_ACTIVITIES.map((preset) => preset.name);
+
+    expect(names).toEqual([...names].sort((first, second) => first.localeCompare(second)));
   });
 });

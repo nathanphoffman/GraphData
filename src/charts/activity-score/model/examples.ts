@@ -1,6 +1,6 @@
 import type { ExampleDay } from "./types";
 
-/** Example days from section 8 of the brief, shown under each bar for comparison. */
+/** Example days shown under each bar for comparison. */
 export const EXAMPLE_DAYS: ExampleDay[] = [
   { name: "Complete Laziness", geometricScore: 0.73, flux: 1.01, overall: -2.48 },
   { name: "Average American", geometricScore: 1.7, flux: 0.56, overall: -1.18 },

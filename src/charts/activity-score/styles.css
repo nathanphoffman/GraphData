@@ -259,7 +259,8 @@
   position: fixed;
   z-index: 20;
   max-height: 280px;
-  margin: 2px 0 0;
+  margin: 2px 0;
+  overscroll-behavior: contain; /* wheel at the end of the list must not scroll the page behind it */
   padding: 4px;
   overflow-y: auto;
   list-style: none;

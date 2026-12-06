@@ -1,4 +1,4 @@
-/** The brief's colour scale: a score and the colour it gets. Scores are blended on a log scale. */
+/** The colour scale: a score and the colour it gets. Scores are blended on a log scale. */
 const COLOR_STOPS: [number, string][] = [
   [0.3, "#3d0008"],
   [0.7, "#a50f15"],
