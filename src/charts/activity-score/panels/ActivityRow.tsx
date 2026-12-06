@@ -1,14 +1,11 @@
 import { activityScore } from "../model/calculate";
 import { scoreColor } from "../model/colors";
 import type { Activity } from "../model/types";
+import NumberSlider from "../../../components/NumberSlider";
 import ActivityNameInput from "./ActivityNameInput";
+import ScaleHint from "./ScaleHint";
+import { RATING_FIELDS, RATING_MAX, RATING_MIN } from "./rating_fields";
 
-const RATING_FIELDS = [
-  { key: "effort", label: "E", min: 1, max: 5, step: 0.25 },
-  { key: "socialness", label: "S", min: 1, max: 5, step: 0.25 },
-  { key: "disconnection", label: "D", min: 1, max: 5, step: 0.25 },
-  { key: "stress", label: "X", min: 1, max: 5, step: 0.1 },
-] as const;
 const HOURS_STEP = 0.05;
 
 interface Props {
@@ -43,17 +40,17 @@ export default function ActivityRow({ activity, onChange, onRename, onHoursChang
       </td>
       {RATING_FIELDS.map((field) => (
         <td key={field.key}>
-          <input
-            type="number"
-            aria-label={`${field.label} for ${activity.name}`}
-            min={field.min}
-            max={field.max}
-            step={field.step}
-            value={activity[field.key]}
-            onChange={(changeEvent) =>
-              onChange({ [field.key]: Math.max(field.min, toNumber(changeEvent.target.value)) })
-            }
-          />
+          <ScaleHint field={field} value={activity[field.key]}>
+            <div className="activity-rating">
+              <NumberSlider
+                range={{ min: RATING_MIN, max: RATING_MAX, step: field.step }}
+                value={activity[field.key]}
+                ariaLabel={`${field.label} for ${activity.name}`}
+                onChange={(value) => onChange({ [field.key]: value })}
+              />
+              <span>{activity[field.key]}</span>
+            </div>
+          </ScaleHint>
         </td>
       ))}
       <td>

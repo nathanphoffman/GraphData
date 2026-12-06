@@ -304,3 +304,73 @@
   color: var(--muted);
   font-size: 12px;
 }
+
+/* The name box and the hours box share a row; without border-box the name box's padding pushes it over the hours column. */
+.activity-table input {
+  box-sizing: border-box;
+}
+
+.activity-table td:first-child {
+  min-width: 220px;
+}
+
+.activity-rating {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 120px;
+}
+
+.activity-rating input[type="range"] {
+  flex: 1;
+  min-width: 70px;
+  padding: 0;
+  border: 0;
+  accent-color: var(--link);
+}
+
+.activity-rating span {
+  min-width: 22px;
+  color: var(--muted);
+  font-size: 13px;
+  text-align: right;
+}
+
+.activity-rating-heading {
+  cursor: help;
+  text-decoration: underline dotted;
+}
+
+.activity-hint {
+  position: fixed;
+  z-index: 30;
+  max-width: 280px;
+  margin: 4px 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #222;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: normal;
+  line-height: 1.5;
+  text-transform: none;
+  pointer-events: none;
+  box-shadow: 0 6px 20px rgb(0 0 0 / 30%);
+}
+
+.activity-hint strong {
+  display: block;
+  margin-bottom: 2px;
+}
+
+.activity-hint div {
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+
+.activity-hint .activity-hint-active {
+  background: var(--link);
+  color: #fff;
+  font-weight: 700;
+}

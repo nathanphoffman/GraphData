@@ -1,13 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { PRESET_ACTIVITIES } from "../model/presets";
-
-/** Where the list sits on screen: below the box, or above it when there is no room below. */
-interface ListPosition {
-  left: number;
-  width: number;
-  top?: number;
-  bottom?: number;
-}
+import { type FloatingPosition, positionNear } from "./floating_position";
 
 /** Height the list may grow to; the same number is used in the CSS. */
 const LIST_MAX_HEIGHT = 280;
@@ -17,21 +10,11 @@ interface Props {
   onChange: (name: string) => void;
 }
 
-/** Place the list by screen position (not inside the table), because the table's scroll box would clip it. */
-function positionList(input: HTMLInputElement): ListPosition {
-  const box = input.getBoundingClientRect();
-  const fitsBelow = box.bottom + LIST_MAX_HEIGHT <= window.innerHeight;
-
-  return fitsBelow
-    ? { top: box.bottom, left: box.left, width: box.width }
-    : { bottom: window.innerHeight - box.top, left: box.left, width: box.width };
-}
-
 /** A text box that drops a list of presets open as soon as you focus it; typing narrows the list or makes your own name. */
 export default function ActivityNameInput({ value, onChange }: Props) {
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
-  const [position, setPosition] = useState<ListPosition | null>(null);
+  const [position, setPosition] = useState<FloatingPosition | null>(null);
   const [filterText, setFilterText] = useState("");
   const matches = PRESET_ACTIVITIES.filter((preset) => preset.name.toLowerCase().includes(filterText.toLowerCase()));
   const isOpen = position !== null;
@@ -60,7 +43,7 @@ export default function ActivityNameInput({ value, onChange }: Props) {
 
     // Show every preset on focus, even when the box already has text, so the list never seems missing.
     setFilterText("");
-    setPosition(positionList(inputRef.current));
+    setPosition(positionNear(inputRef.current, LIST_MAX_HEIGHT));
   };
 
   return (

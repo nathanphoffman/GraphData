@@ -1,5 +1,7 @@
 import type { Activity } from "../model/types";
 import ActivityRow from "./ActivityRow";
+import ScaleHint from "./ScaleHint";
+import { RATING_FIELDS } from "./rating_fields";
 
 interface Props {
   activities: Activity[];
@@ -23,10 +25,11 @@ export default function ActivityTable({ activities, keepTotal, actions }: Props)
           <tr>
             <th>Activity</th>
             <th>Hours</th>
-            <th title="Effort, 1 to 5">E</th>
-            <th title="Socialness, 1 to 5">S</th>
-            <th title="Disconnection, 1 to 5">D</th>
-            <th title="Stress exponent, 1 to 5">X</th>
+            {RATING_FIELDS.map((field) => (
+              <th key={field.key} className="activity-rating-heading">
+                <ScaleHint field={field}>{field.label}</ScaleHint>
+              </th>
+            ))}
             <th>Score</th>
             <th />
           </tr>

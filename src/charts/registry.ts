@@ -51,7 +51,7 @@ export const charts: ChartEntry[] = [
     title: "Activity Score",
     category: CALCULATORS_CATEGORY,
     description:
-      "Score a waking day: rate each activity on effort, socialness, disconnection and stress, then see the day's geometric score, flux and overall health score with live charts and example days.",
+      "Score a waking day: rate each activity on effort, social, disconnection and stress, then see the day's geometric score, flux and overall health score with live charts and example days.",
     component: ActivityScore,
   },
   {

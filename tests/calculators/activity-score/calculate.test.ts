@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { nearestStep, RATING_FIELDS } from "../../../src/charts/activity-score/panels/rating_fields";
 import { editScoring, PRESET_ACTIVITIES, renameActivity } from "../../../src/charts/activity-score/model/presets";
 import {
   activityScore,
@@ -104,5 +105,16 @@ describe("preset order", () => {
     const names = PRESET_ACTIVITIES.map((preset) => preset.name);
 
     expect(names).toEqual([...names].sort((first, second) => first.localeCompare(second)));
+  });
+});
+
+describe("nearestStep", () => {
+  const stress = RATING_FIELDS.find((field) => field.key === "stress")?.scale ?? [];
+
+  it("picks the closest labelled step, and the lower one when halfway", () => {
+    expect(nearestStep(stress, 1.5).meaning).toBe("low");
+    expect(nearestStep(stress, 2.5).meaning).toBe("moderate");
+    expect(nearestStep(stress, 3.75).meaning).toBe("effective max");
+    expect(nearestStep(stress, 5).meaning).toBe("fight-or-flight");
   });
 });
