@@ -1,0 +1,257 @@
+/* Activity Score */
+.activity-score {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.activity-card {
+  padding: 20px 24px;
+  border: 1px solid color-mix(in srgb, var(--fg) 14%, transparent);
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--fg) 3%, var(--bg));
+  box-shadow: 0 6px 24px rgb(0 0 0 / 8%);
+}
+
+.activity-card h2 {
+  margin: 0 0 14px;
+  font-size: 18px;
+}
+
+.activity-empty {
+  padding: 40px 16px;
+  border: 2px dashed color-mix(in srgb, var(--fg) 25%, transparent);
+  border-radius: 16px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.activity-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.activity-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 16px;
+}
+
+.activity-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 14px 16px;
+  border-top: 5px solid;
+  border-radius: 12px;
+  background: var(--bg);
+  box-shadow: 0 2px 10px rgb(0 0 0 / 10%);
+}
+
+.activity-tile strong {
+  font-size: 38px;
+  line-height: 1.1;
+}
+
+.activity-tile-name {
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.activity-hours {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 24px;
+}
+
+.activity-hours input {
+  width: 64px;
+  margin-left: 8px;
+}
+
+.activity-warning {
+  color: #d9480f;
+  font-weight: 600;
+}
+
+.activity-blocks,
+.activity-bar {
+  width: 100%;
+  height: auto;
+  font-family: system-ui, sans-serif;
+}
+
+.activity-bar {
+  color: var(--fg);
+}
+
+.activity-bar polygon {
+  fill: var(--fg);
+}
+
+.activity-bar-title {
+  fill: var(--fg);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.activity-tick {
+  fill: var(--muted);
+  font-size: 11px;
+  text-anchor: middle;
+}
+
+.activity-band-label,
+.activity-block-label,
+.activity-column-title,
+.activity-bubble-number {
+  fill: #fff;
+  font-size: 11px;
+  text-anchor: middle;
+}
+
+.activity-block-label {
+  text-anchor: start;
+}
+
+.activity-column-title {
+  fill: var(--fg);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.activity-bubble-number {
+  font-weight: 700;
+}
+
+.activity-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+}
+
+.activity-key-bubble {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  margin-right: 6px;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 20px;
+  text-align: center;
+}
+
+.activity-table-wrap {
+  overflow-x: auto;
+}
+
+.activity-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.activity-table th,
+.activity-table td {
+  padding: 4px;
+  text-align: left;
+}
+
+.activity-table th {
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.activity-table tbody tr:hover {
+  background: color-mix(in srgb, var(--link) 8%, transparent);
+}
+
+.activity-table input,
+.activity-table select,
+.activity-hours input {
+  padding: 5px 8px;
+  border: 1px solid color-mix(in srgb, var(--fg) 25%, transparent);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+.activity-table button {
+  border: 0;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.activity-table button:hover {
+  color: #d9480f;
+}
+
+.activity-table input[type="number"] {
+  width: 64px;
+}
+
+.activity-table input:not([type]) {
+  width: 100%;
+  min-width: 180px;
+}
+
+.activity-score-chip {
+  display: inline-block;
+  min-width: 46px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  color: #fff;
+  text-align: center;
+}
+
+.activity-table-actions button {
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--link);
+  color: var(--bg);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.activity-table-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin-top: 10px;
+}
+
+.activity-import {
+  margin-top: 14px;
+}
+
+.activity-import summary {
+  cursor: pointer;
+  color: var(--link);
+}
+
+.activity-import textarea {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 8px 0;
+  padding: 8px;
+  border: 1px solid color-mix(in srgb, var(--fg) 25%, transparent);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: ui-monospace, monospace;
+}

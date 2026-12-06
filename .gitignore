@@ -38,3 +38,6 @@ Thumbs.db
 
 # BoardGameGeek scraper
 bgg-scraper/cache/
+
+# Personal activity data for the Activity Score page
+authors_activities.json

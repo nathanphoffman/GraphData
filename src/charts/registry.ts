@@ -1,4 +1,5 @@
 import type { ComponentType } from "react";
+import ActivityScore from "./activity-score/ActivityScore";
 import AllIntelligence from "./all-intelligence/AllIntelligence";
 import AmericanWobble from "./american-wobble/AmericanWobble";
 import AstronomyTargets from "./astronomy-targets/AstronomyTargets";
@@ -45,6 +46,14 @@ export interface ChartEntry {
  * To add a chart: create a component under src/charts/<name>/, import it, and add one entry below.
  */
 export const charts: ChartEntry[] = [
+  {
+    id: "activity-score",
+    title: "Activity Score",
+    category: CALCULATORS_CATEGORY,
+    description:
+      "Score a waking day: rate each activity on effort, socialness, disconnection and stress, then see the day's geometric score, flux and overall health score with live charts and example days.",
+    component: ActivityScore,
+  },
   {
     id: "language-outlook",
     title: "Programming Language Outlook",
