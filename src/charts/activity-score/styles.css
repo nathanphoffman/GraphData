@@ -78,7 +78,14 @@
   font-weight: 600;
 }
 
-.activity-blocks,
+.activity-blocks {
+  display: block;
+  width: 100%;
+  max-width: 600px;
+  height: auto;
+  margin: 0 auto;
+}
+
 .activity-bar {
   width: 100%;
   height: auto;
@@ -100,28 +107,20 @@
 }
 
 .activity-tick {
+  /* an outline in the page colour keeps the numbers readable where example lines cross them */
+  stroke: var(--bg);
+  stroke-width: 3px;
+  paint-order: stroke;
   fill: var(--muted);
   font-size: 11px;
   text-anchor: middle;
 }
 
 .activity-band-label,
-.activity-block-label,
-.activity-column-title,
 .activity-bubble-number {
   fill: #fff;
   font-size: 11px;
   text-anchor: middle;
-}
-
-.activity-block-label {
-  text-anchor: start;
-}
-
-.activity-column-title {
-  fill: var(--fg);
-  font-size: 13px;
-  font-weight: 600;
 }
 
 .activity-bubble-number {
@@ -254,4 +253,53 @@
   background: var(--bg);
   color: var(--fg);
   font-family: ui-monospace, monospace;
+}
+
+.activity-name-list {
+  position: fixed;
+  z-index: 20;
+  max-height: 280px;
+  margin: 2px 0 0;
+  padding: 4px;
+  overflow-y: auto;
+  list-style: none;
+  border: 1px solid color-mix(in srgb, var(--fg) 25%, transparent);
+  border-radius: 10px;
+  background: var(--bg);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 25%);
+}
+
+.activity-name-list button {
+  display: block;
+  width: 100%;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--fg);
+  text-align: left;
+  cursor: pointer;
+}
+
+.activity-name-list button:hover {
+  color: var(--fg);
+  background: color-mix(in srgb, var(--link) 18%, transparent);
+}
+
+.activity-block-key {
+  max-width: 600px;
+  margin: 12px auto 0;
+}
+
+.activity-block-key-bar {
+  height: 14px;
+  border-radius: 7px;
+}
+
+.activity-block-key-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 12px;
 }

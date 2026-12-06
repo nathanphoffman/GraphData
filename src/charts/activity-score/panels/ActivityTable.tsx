@@ -5,6 +5,7 @@ interface Props {
   activities: Activity[];
   keepTotal: boolean;
   actions: {
+    rename: (id: number, name: string) => void;
     update: (id: number, patch: Partial<Activity>) => void;
     setHours: (id: number, hours: number) => void;
     remove: (id: number) => void;
@@ -22,7 +23,6 @@ export default function ActivityTable({ activities, keepTotal, actions }: Props)
           <tr>
             <th>Activity</th>
             <th>Hours</th>
-            <th>Scoring</th>
             <th title="Effort, 1 to 5">E</th>
             <th title="Socialness, 1 to 5">S</th>
             <th title="Disconnection, 1 to 5">D</th>
@@ -36,6 +36,7 @@ export default function ActivityTable({ activities, keepTotal, actions }: Props)
             <ActivityRow
               key={activity.id}
               activity={activity}
+              onRename={(name) => actions.rename(activity.id, name)}
               onChange={(patch) => actions.update(activity.id, patch)}
               onHoursChange={(hours) => actions.setHours(activity.id, hours)}
               onDelete={() => actions.remove(activity.id)}

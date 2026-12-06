@@ -20,34 +20,51 @@ const overallScale = (overall: number) => (OVERALL_EDGE - overall) / (2 * OVERAL
 const overallColorAt = (position: number) =>
   scoreColor(IDEAL_SCORE * Math.exp(OVERALL_EDGE - position * 2 * OVERALL_EDGE));
 
+/** The ideal score as printed on the bar; the dashed line itself sits at the exact value. */
+const IDEAL_TICK = 3.16;
+
 const SCORE_AXIS: ScoreBarAxis = {
-  ticks: [50, 20, 10, 5, 3.16, 2, 1, 0.3].map((value) => ({ value, text: String(value) })),
+  ticks: [50, 20, 10, 5, IDEAL_TICK, 2, 1, 0.3].map((value) => ({
+    value,
+    text: value === IDEAL_TICK ? `${IDEAL_TICK} ideal` : String(value),
+  })),
+  idealValue: IDEAL_SCORE,
   dividers: [],
   bandLabels: [],
 };
 const FLUX_AXIS: ScoreBarAxis = {
-  ticks: [0, 0.25, 0.5, 1, 2].map((value) => ({ value, text: String(value) })),
-  dividers: [0.25, 0.5],
+  ticks: [0, 0.5, 1, 1.5, 2].map((value) => ({ value, text: String(value) })),
+  dividers: [0.5, 1],
   bandLabels: [
-    { value: 0.125, text: "stable" },
-    { value: 0.375, text: "choppy" },
-    { value: 1.25, text: "volatile" },
+    { value: 0.25, text: "stable" },
+    { value: 0.75, text: "choppy" },
+    { value: 1.5, text: "volatile" },
   ],
 };
+/** "+2", "-1" and so on, with the best value (0) marked as ideal. */
+function overallTickText(value: number): string {
+  if (value === 0) return "0 ideal";
+
+  return value > 0 ? `+${value}` : String(value);
+}
+
 const OVERALL_AXIS: ScoreBarAxis = {
-  ticks: [3, 2, 1, 0.5, 0.25, 0, -0.25, -0.5, -1, -2, -3].map((value) => ({
+  ticks: [3, 2, 1, 0.5, 0, -0.5, -1, -2, -3].map((value) => ({
     value,
-    text: value > 0 ? `+${value}` : String(value),
+    text: overallTickText(value),
   })),
-  dividers: [1, 0.5, 0.25, -0.25, -0.5, -1],
+  idealValue: 0,
+  dividers: [2, 1, 0.5, 0.25, -0.25, -0.5, -1, -2],
   bandLabels: [
     { value: 0, text: "excellent" },
     { value: 0.375, text: "good" },
     { value: -0.375, text: "good" },
-    { value: 0.75, text: "poor" },
-    { value: -0.75, text: "poor" },
-    { value: 2, text: "dangerous (over-stressed)" },
-    { value: -2, text: "dangerous (under-stimulated)" },
+    { value: 0.75, text: "ok" },
+    { value: -0.75, text: "ok" },
+    { value: 1.5, text: "stressed" },
+    { value: -1.5, text: "under-stimulated" },
+    { value: 2.6, text: "unhealthy" },
+    { value: -2.6, text: "unhealthy" },
   ],
 };
 

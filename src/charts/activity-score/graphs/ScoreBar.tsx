@@ -81,14 +81,20 @@ export default function ScoreBar({ title, scale, colorAt, axis, marker, examples
           strokeWidth={2}
         />
       ))}
+      {axis.idealValue !== undefined && (
+        <line
+          x1={pixelOf(scale, axis.idealValue)}
+          x2={pixelOf(scale, axis.idealValue)}
+          y1={BAR_TOP}
+          y2={BAR_TOP + BAR_HEIGHT}
+          stroke="#fff"
+          strokeWidth={2}
+          strokeDasharray="4 3"
+        />
+      )}
       {axis.bandLabels.map((band) => (
         <text key={band.text} x={pixelOf(scale, band.value)} y={BAR_TOP + 19} className="activity-band-label">
           {band.text}
-        </text>
-      ))}
-      {axis.ticks.map((tick) => (
-        <text key={tick.text} x={pixelOf(scale, tick.value)} y={BAR_TOP + BAR_HEIGHT + 14} className="activity-tick">
-          {tick.text}
         </text>
       ))}
 
@@ -101,6 +107,12 @@ export default function ScoreBar({ title, scale, colorAt, axis, marker, examples
           x={pixelOf(scale, example.value)}
           y={FIRST_BUBBLE_Y + bubbleRows[index] * BUBBLE_ROW_GAP}
         />
+      ))}
+      {/* drawn last so the outline on the numbers sits on top of any example line that crosses them */}
+      {axis.ticks.map((tick) => (
+        <text key={tick.text} x={pixelOf(scale, tick.value)} y={BAR_TOP + BAR_HEIGHT + 14} className="activity-tick">
+          {tick.text}
+        </text>
       ))}
     </svg>
   );

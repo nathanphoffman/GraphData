@@ -9,9 +9,10 @@ function isActivity(saved: unknown): saved is Activity {
   if (typeof candidate !== "object" || candidate === null) return false;
 
   const numbersOk = NUMBER_FIELDS.every((field) => Number.isFinite(candidate[field]));
-  const fixedOk = candidate.fixedScore === null || Number.isFinite(candidate.fixedScore);
+  // Older saves had a fixed-score field; they would now be scored wrongly, so they are rejected instead.
+  const isCurrentFormat = !("fixedScore" in candidate);
 
-  return numbersOk && fixedOk && typeof candidate.name === "string";
+  return numbersOk && isCurrentFormat && typeof candidate.name === "string";
 }
 
 /** The saved activity list, or null (so the empty default is used) when what is saved is damaged. */

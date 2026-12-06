@@ -2,17 +2,21 @@ import { useState } from "react";
 import { parseActivities } from "../model/storage";
 import type { Activity } from "../model/types";
 
+/** Older exports had a fixedScore field that is no longer supported, so say that instead of a vague message. */
+function rejectionReason(text: string): string {
+  if (text.includes('"fixedScore"')) {
+    return "This JSON uses the old fixedScore format, which is no longer supported. Use the newer export, where every activity has effort, socialness, disconnection and stress.";
+  }
+
+  return "That JSON is not a list of activities, each with name, hours, effort, socialness, disconnection and stress.";
+}
+
 /** Turn pasted text into activities, or explain what is wrong with it. */
 function readPastedActivities(text: string): { activities: Activity[] } | { error: string } {
   try {
     const activities = parseActivities(JSON.parse(text));
 
-    return activities
-      ? { activities }
-      : {
-          error:
-            "That JSON is not a list of activities with name, hours, effort, socialness, disconnection, stress and fixedScore.",
-        };
+    return activities ? { activities } : { error: rejectionReason(text) };
   } catch {
     return { error: "That is not valid JSON." };
   }

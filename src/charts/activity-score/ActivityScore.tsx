@@ -1,6 +1,7 @@
 import "./styles.css";
 import { useStoredJson } from "../../hooks/useStoredState";
 import BlockChart from "./graphs/BlockChart";
+import BlockKey from "./graphs/BlockKey";
 import ScoreBars from "./graphs/ScoreBars";
 import { dayResults } from "./model/calculate";
 import { DEFAULT_WAKING_HOURS } from "./model/defaults";
@@ -38,6 +39,7 @@ export default function ActivityScore() {
           <section className="activity-card">
             <h2>Where your hours go</h2>
             <BlockChart activities={activities} />
+            <BlockKey />
           </section>
           <section className="activity-card">
             <h2>How the day scores</h2>

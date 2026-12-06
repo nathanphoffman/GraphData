@@ -1,4 +1,4 @@
-/** One thing you did in the day. A fixed score replaces the four ratings when it is set. */
+/** One thing you did in the day, rated on the four inputs. */
 export interface Activity {
   id: number;
   name: string;
@@ -7,7 +7,6 @@ export interface Activity {
   socialness: number;
   disconnection: number;
   stress: number;
-  fixedScore: number | null;
 }
 
 /** The three numbers the whole page is about. */

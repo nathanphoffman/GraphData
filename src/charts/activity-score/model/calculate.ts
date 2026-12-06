@@ -8,23 +8,22 @@ export const IDEAL_SCORE = Math.sqrt(10);
 /** Smallest score we take a log of, so a zero or blank score cannot produce -Infinity. */
 const MIN_SCORE = 0.001;
 
-/** Overall score cut-offs and flux cut-offs from the brief. */
+/** Cut-offs for the overall score and for flux. */
 export const OVERALL_BANDS = [
   { limit: 0.25, label: "excellent" },
   { limit: 0.5, label: "good" },
-  { limit: 1, label: "poor" },
-  { limit: Number.POSITIVE_INFINITY, label: "dangerous" },
+  { limit: 1, label: "ok" },
+  { limit: 2, label: null },
+  { limit: Number.POSITIVE_INFINITY, label: "unhealthy" },
 ] as const;
 export const FLUX_BANDS = [
-  { limit: 0.25, label: "stable" },
-  { limit: 0.5, label: "choppy" },
+  { limit: 0.5, label: "stable" },
+  { limit: 1, label: "choppy" },
   { limit: Number.POSITIVE_INFINITY, label: "volatile" },
 ] as const;
 
-/** A = ((E + S) / D) ^ X, unless the activity has a fixed score. */
+/** A = ((E + S) / D) ^ X. */
 export function activityScore(activity: Activity): number {
-  if (activity.fixedScore !== null) return activity.fixedScore;
-
   const base = (activity.effort + activity.socialness) / activity.disconnection;
 
   return base ** activity.stress;
@@ -65,9 +64,20 @@ export function overallScore(geometricScore: number, flux: number): number {
   return sign * (Math.abs(drift) + flux);
 }
 
-/** The band an overall score falls in, by its size. */
+/** The band an overall score falls in. Between 1 and 2 the band is named for its direction: stressed above zero, under-stimulated below. */
 export function overallLabel(overall: number): string {
-  return OVERALL_BANDS.find((band) => Math.abs(overall) <= band.limit)?.label ?? "dangerous";
+  const band = OVERALL_BANDS.find((candidate) => Math.abs(overall) <= candidate.limit);
+
+  return band?.label ?? (overall > 0 ? "stressed" : "under-stimulated");
+}
+
+/** The band plus which way the day leans; the stressed and under-stimulated bands already say it, so they stand alone. */
+export function overallSummary(overall: number): string {
+  const label = overallLabel(overall);
+
+  if (label === "stressed" || label === "under-stimulated") return label;
+
+  return `${label}, ${overall < 0 ? "leaning under-stimulated" : "leaning over-stressed"}`;
 }
 
 /** The band a flux value falls in. */
@@ -77,7 +87,7 @@ export function fluxLabel(flux: number): string {
 
 /** Rows of the brief's section 5, from the lowest score up. The first row whose limit is above the score wins. */
 const SCORE_LABELS = [
-  { limit: 1, label: "dangerous (depressed)" },
+  { limit: 1, label: "unhealthy (depressed)" },
   { limit: 1.75, label: "poor" },
   { limit: 2.25, label: "decent" },
   { limit: 2.83, label: "good" },
@@ -86,10 +96,10 @@ const SCORE_LABELS = [
   { limit: 5.5, label: "decent" },
   { limit: 7.5, label: "poor" },
   { limit: 10, label: "very poor" },
-  { limit: Number.POSITIVE_INFINITY, label: "dangerous (angry, over-stressed)" },
+  { limit: Number.POSITIVE_INFINITY, label: "unhealthy (angry, over-stressed)" },
 ];
 
 /** Plain-words label for a geometric score. The brief gives points, so the cut-offs sit halfway between them. */
 export function scoreLabel(score: number): string {
-  return SCORE_LABELS.find((row) => score < row.limit)?.label ?? "dangerous";
+  return SCORE_LABELS.find((row) => score < row.limit)?.label ?? "unhealthy";
 }

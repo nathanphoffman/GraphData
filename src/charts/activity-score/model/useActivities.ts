@@ -1,22 +1,27 @@
 import { useState } from "react";
 import { useStoredJson } from "../../../hooks/useStoredState";
 import { DEFAULT_ACTIVITIES } from "./defaults";
+import { editScoring, renameActivity } from "./presets";
 import { parseActivities } from "./storage";
 import type { Activity } from "./types";
 
 const NEW_ACTIVITY: Omit<Activity, "id"> = {
-  name: "New activity",
+  name: "",
   hours: 1,
   effort: 3,
   socialness: 1,
   disconnection: 2,
   stress: 1,
-  fixedScore: null,
 };
 
 /** Change one activity and leave the rest. */
 function patchActivity(activities: Activity[], id: number, patch: Partial<Activity>): Activity[] {
   return activities.map((activity) => (activity.id === id ? { ...activity, ...patch } : activity));
+}
+
+/** Run a change on one activity and leave the rest. */
+function transformActivity(activities: Activity[], id: number, change: (activity: Activity) => Activity): Activity[] {
+  return activities.map((activity) => (activity.id === id ? change(activity) : activity));
 }
 
 /** Set one activity's hours and shrink or grow every other activity by the same ratio, so the total stays put. */
@@ -37,13 +42,15 @@ export function useActivities() {
   );
   const [keepTotal, setKeepTotal] = useState(false);
 
+  const rename = (id: number, name: string) =>
+    setActivities((current) => transformActivity(current, id, (activity) => renameActivity(activity, name)));
   const update = (id: number, patch: Partial<Activity>) =>
-    setActivities((current) => patchActivity(current, id, patch));
+    setActivities((current) => transformActivity(current, id, (activity) => editScoring(activity, patch)));
   const setHours = (id: number, hours: number) =>
     setActivities((current) => (keepTotal ? moveHours(current, id, hours) : patchActivity(current, id, { hours })));
   const remove = (id: number) => setActivities((current) => current.filter((activity) => activity.id !== id));
   const add = () =>
     setActivities((current) => [...current, { ...NEW_ACTIVITY, id: Math.max(0, ...current.map((a) => a.id)) + 1 }]);
 
-  return { activities, keepTotal, setKeepTotal, update, setHours, remove, add, replace: setActivities };
+  return { activities, keepTotal, setKeepTotal, rename, update, setHours, remove, add, replace: setActivities };
 }

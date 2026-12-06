@@ -1,4 +1,4 @@
-import { fluxLabel, overallLabel, scoreLabel } from "../model/calculate";
+import { fluxLabel, overallSummary, scoreLabel } from "../model/calculate";
 import { scoreColor } from "../model/colors";
 import type { DayResults } from "../model/types";
 
@@ -26,7 +26,6 @@ function Tile({ name, value, label, color }: { name: string; value: string; labe
 export default function SummaryPanel({ results, targetHours, onTargetChange }: Props) {
   const off = results.totalHours - targetHours;
   const overall = `${results.overall > 0 ? "+" : ""}${results.overall.toFixed(2)}`;
-  const lean = results.overall < 0 ? "leaning under-stimulated" : "leaning over-stressed";
 
   return (
     <div className="activity-summary">
@@ -41,7 +40,7 @@ export default function SummaryPanel({ results, targetHours, onTargetChange }: P
         <Tile
           name="Overall"
           value={overall}
-          label={`${overallLabel(results.overall)}, ${lean}`}
+          label={overallSummary(results.overall)}
           color={scoreColor(Math.sqrt(10) * Math.exp(results.overall))}
         />
       </div>
