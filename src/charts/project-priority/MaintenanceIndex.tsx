@@ -1,5 +1,5 @@
 import { useState } from "react";
-import NumberSlider from "../../components/NumberSlider";
+import LabeledSlider from "../../components/LabeledSlider";
 import { maintenance } from "../top-rankings/maintenance/maintenance";
 import { MANUAL_AI_N, type NFactorResult } from "../top-rankings/maintenance/n_factor";
 import { PERCENT } from "../top-rankings/maintenance/quality";
@@ -94,19 +94,21 @@ export function MaintenanceIndex({ ranking }: { ranking: Ranking }) {
       <div className="rankings-index-top">
         <LanguagePie ranking={ranking} />
         <div className="rankings-index-sliders">
-          <label title="Average quality used in the numbers below. It starts at the real average; move it to see what the n-factors would be at a different quality.">
-            Average Quality: {result.averageQuality.toFixed(1)}%{" "}
-            <NumberSlider
-              range={{ min: 0, max: PERCENT, step: QUALITY_STEP }}
-              value={result.averageQuality}
-              onChange={setQualityOverride}
-            />
+          <LabeledSlider
+            title="Average quality used in the numbers below. It starts at the real average; move it to see what the n-factors would be at a different quality."
+            heading={<>Average Quality: {result.averageQuality.toFixed(1)}% </>}
+            slider={{
+              range: { min: 0, max: PERCENT, step: QUALITY_STEP },
+              value: result.averageQuality,
+              onChange: setQualityOverride,
+            }}
+          >
             {qualityOverride !== null && (
               <button type="button" onClick={() => setQualityOverride(null)}>
                 Reset to {actual.averageQuality.toFixed(1)}%
               </button>
             )}
-          </label>
+          </LabeledSlider>
         </div>
       </div>
       <dl>

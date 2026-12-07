@@ -1,4 +1,4 @@
-import NumberSlider from "../../../components/NumberSlider";
+import LabeledSlider from "../../../components/LabeledSlider";
 import { ACTIVE_CLASS } from "../../classNames";
 import type { Tapered } from "../model/chart/chart_types";
 import type { Format, Unit } from "../model/units";
@@ -155,15 +155,16 @@ function FatRatioBox({ fatRatio, onFatRatio }: { fatRatio: FatRatio; onFatRatio:
           />{" "}
           Enable
         </label>
-        <label className="field">
-          Ratio: {Number(fatRatio.value).toFixed(1)}x
-          <NumberSlider
-            range={FAT_RATIO_RANGE}
-            value={Number(fatRatio.value)}
-            disabled={!fatRatio.enabled}
-            onChange={(ratio) => onFatRatio({ ...fatRatio, value: String(ratio) })}
-          />
-        </label>
+        <LabeledSlider
+          className="field"
+          heading={<>Ratio: {Number(fatRatio.value).toFixed(1)}x</>}
+          slider={{
+            range: FAT_RATIO_RANGE,
+            value: Number(fatRatio.value),
+            disabled: !fatRatio.enabled,
+            onChange: (ratio) => onFatRatio({ ...fatRatio, value: String(ratio) }),
+          }}
+        />
       </div>
     </div>
   );

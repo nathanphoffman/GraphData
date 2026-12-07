@@ -1,5 +1,5 @@
 import { useState } from "react";
-import NumberSlider from "../../../components/NumberSlider";
+import LabeledSlider from "../../../components/LabeledSlider";
 
 /** Plain-words rating for an optical quality percentage. */
 export function opticalQualityLabel(value: number): string {
@@ -68,10 +68,8 @@ interface SliderFieldProps {
 /** Slider with a number box and an optional note underneath. */
 export function SliderField({ label, value, min, max, step, onChange, note, disabled }: SliderFieldProps) {
   return (
-    <label>
-      <span>{label}</span>
-      <NumberSlider range={{ min, max, step }} value={value} disabled={disabled} onChange={onChange} />
+    <LabeledSlider heading={<span>{label}</span>} slider={{ range: { min, max, step }, value, disabled, onChange }}>
       {note && <small>{note}</small>}
-    </label>
+    </LabeledSlider>
   );
 }

@@ -1,4 +1,4 @@
-import NumberSlider from "../../../components/NumberSlider";
+import LabeledSlider from "../../../components/LabeledSlider";
 
 export interface Zone {
   /** Upper end of the zone, in the slider's own units. */
@@ -57,15 +57,18 @@ export function ZoneSlider({ label, value, min, max, zones, log, unit, onChange 
   const bar = stops.map((stop) => `hsl(${stop.hue} 65% 50% / 0.7) ${stop.start}% ${stop.end}%`).join(", ");
 
   return (
-    <label>
-      <span>
-        {label} ({value} {unit})
-      </span>
-      <NumberSlider
-        range={POSITION_RANGE}
-        value={Math.round(toPos(value) * POSITION_STEPS)}
-        onChange={(position) => onChange(fromPos(position / POSITION_STEPS))}
-      />
+    <LabeledSlider
+      heading={
+        <span>
+          {label} ({value} {unit})
+        </span>
+      }
+      slider={{
+        range: POSITION_RANGE,
+        value: Math.round(toPos(value) * POSITION_STEPS),
+        onChange: (position) => onChange(fromPos(position / POSITION_STEPS)),
+      }}
+    >
       <div className="astro-zones" style={{ background: `linear-gradient(to right, ${bar})` }} aria-hidden="true" />
       <div className="astro-zone-labels">
         {/* Put each zone label in the middle of its stretch. */}
@@ -75,6 +78,6 @@ export function ZoneSlider({ label, value, min, max, zones, log, unit, onChange 
           </span>
         ))}
       </div>
-    </label>
+    </LabeledSlider>
   );
 }

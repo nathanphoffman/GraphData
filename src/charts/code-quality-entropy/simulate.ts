@@ -1,5 +1,5 @@
 /** The knobs of the entropy model. Quality is a share from 0 to 1. */
-export interface Params {
+export interface SimulationInputs {
   commits: number;
   commitImpact: number;
   baseCommits: number;
@@ -23,7 +23,7 @@ export function unguidedness(intuition: number): number {
 }
 
 /** The chance a commit is a bad one: more commits and lower quality both raise it. */
-export function entropyChance(params: Params, commit: number, quality: number): number {
+export function entropyChance(params: SimulationInputs, commit: number, quality: number): number {
   const growth = Math.log(params.baseCommits + commit + Math.E);
   const fragility = 1 / Math.max(quality, MIN_QUALITY);
 
@@ -31,7 +31,7 @@ export function entropyChance(params: Params, commit: number, quality: number): 
 }
 
 /** One run: the quality after each commit, starting with the quality before the first. */
-export function simulateRun(params: Params, random: Random = Math.random): number[] {
+export function simulateRun(params: SimulationInputs, random: Random = Math.random): number[] {
   const unguided = unguidedness(params.intuition);
   const history = [params.startingQuality];
   let quality = params.startingQuality;
@@ -51,7 +51,7 @@ export function simulateRun(params: Params, random: Random = Math.random): numbe
 }
 
 /** Many runs of the same model. */
-export function simulate(params: Params, samples: number, random: Random = Math.random): number[][] {
+export function simulate(params: SimulationInputs, samples: number, random: Random = Math.random): number[][] {
   return Array.from({ length: samples }, () => simulateRun(params, random));
 }
 

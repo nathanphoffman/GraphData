@@ -1,26 +1,15 @@
 import { useMemo, useState } from "react";
-import NumberSlider from "../../components/NumberSlider";
 import { useDebounced } from "../../hooks/useDebounced";
 import "./styles.css";
 import { EntropyChart } from "./EntropyChart";
-import { entropyChance, type Params, simulate, summarize } from "./simulate";
+import EntropySlider, { type Control } from "./EntropySlider";
+import { entropyChance, type SimulationInputs, simulate, summarize } from "./simulate";
 
 const PERCENT = 100;
 
-type Values = Params & { samples: number };
+type Values = SimulationInputs & { samples: number };
 
-/** A slider's range and how its value is shown. */
-interface Control {
-  key: keyof Values;
-  label: string;
-  math: string;
-  min: number;
-  max: number;
-  step: number;
-  digits: number;
-}
-
-const COMMIT_CONTROLS: Control[] = [
+const COMMIT_CONTROLS: Control<keyof Values>[] = [
   { key: "commits", label: "Commits (Cₙ)", math: "n = 0 … Cₙ − 1", min: 10, max: 2000, step: 10, digits: 0 },
   {
     key: "commitImpact",
@@ -34,7 +23,7 @@ const COMMIT_CONTROLS: Control[] = [
   { key: "baseCommits", label: "Base Commits (C_b)", math: "ln(C_b + n + e)", min: 1, max: 500, step: 1, digits: 0 },
 ];
 
-const ENTROPY_CONTROLS: Control[] = [
+const ENTROPY_CONTROLS: Control<keyof Values>[] = [
   {
     key: "baseEntropy",
     label: "Base Entropy (E_b)",
@@ -47,7 +36,7 @@ const ENTROPY_CONTROLS: Control[] = [
   { key: "intuition", label: "Intuition (I)", math: "U = 1 + (1 − I)(e − 1)", min: 0, max: 1, step: 0.01, digits: 2 },
 ];
 
-const SAMPLES_CONTROL: Control = {
+const SAMPLES_CONTROL: Control<keyof Values> = {
   key: "samples",
   label: "Samples",
   math: "Monte Carlo runs",
@@ -93,19 +82,13 @@ export default function CodeQualityEntropy() {
     { label: "Avg Eₚ(0)", value: `${(firstEntropy * PERCENT).toFixed(2)}%`, className: "" },
   ];
 
-  const slider = (control: Control) => (
-    <label key={control.key} className="entropy-control">
-      <span className="entropy-control-head">
-        <span>{control.label}</span>
-        <strong>{values[control.key].toFixed(control.digits)}</strong>
-      </span>
-      <span className="muted entropy-math">{control.math}</span>
-      <NumberSlider
-        range={{ min: control.min, max: control.max, step: control.step }}
-        value={values[control.key]}
-        onChange={(value) => setValues({ ...values, [control.key]: value })}
-      />
-    </label>
+  const slider = (control: Control<keyof Values>) => (
+    <EntropySlider
+      key={control.key}
+      control={control}
+      value={values[control.key]}
+      onChange={(value) => setValues({ ...values, [control.key]: value })}
+    />
   );
 
   return (

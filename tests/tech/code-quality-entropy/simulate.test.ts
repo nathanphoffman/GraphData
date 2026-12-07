@@ -1,13 +1,13 @@
 import { describe, expect, it } from "vitest";
 import {
-  type Params,
+  type SimulationInputs,
   simulate,
   simulateRun,
   summarize,
   unguidedness,
 } from "../../../src/charts/code-quality-entropy/simulate";
 
-const params: Params = {
+const params: SimulationInputs = {
   commits: 50,
   commitImpact: 0.05,
   baseCommits: 300,

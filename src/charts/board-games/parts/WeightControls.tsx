@@ -1,4 +1,4 @@
-import NumberSlider from "../../../components/NumberSlider";
+import LabeledSlider from "../../../components/LabeledSlider";
 import { MAX_WEIGHT, MIN_WEIGHT, WEIGHT_STEP } from "../model/constants";
 import type { Settings } from "../model/types";
 import { YEAR_STEPS } from "../model/yearSteps";
@@ -24,16 +24,16 @@ export default function WeightControls({ settings, onChange }: Props) {
         Prefer a Specific Weight
       </label>
       {settings.preferWeight && (
-        <label>
-          Weight preference: {settings.weight.toFixed(2)}{" "}
-          <NumberSlider range={WEIGHT_RANGE} value={settings.weight} onChange={(weight) => onChange({ weight })} />
-        </label>
+        <LabeledSlider
+          heading={<>Weight preference: {settings.weight.toFixed(2)} </>}
+          slider={{ range: WEIGHT_RANGE, value: settings.weight, onChange: (weight) => onChange({ weight }) }}
+        />
       )}
 
-      <label>
-        Released: {YEAR_STEPS[settings.yearStep].label}{" "}
-        <NumberSlider range={YEAR_RANGE} value={settings.yearStep} onChange={(yearStep) => onChange({ yearStep })} />
-      </label>
+      <LabeledSlider
+        heading={<>Released: {YEAR_STEPS[settings.yearStep].label} </>}
+        slider={{ range: YEAR_RANGE, value: settings.yearStep, onChange: (yearStep) => onChange({ yearStep }) }}
+      />
       <label>
         <input
           type="checkbox"
