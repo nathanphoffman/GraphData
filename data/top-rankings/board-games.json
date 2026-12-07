@@ -1,7 +1,7 @@
 {
   "id": "board-games",
   "title": "Top Board Games",
-  "gradeCurve": { "steepness": 5.4, "bottomBend": 1.75, "middleLift": 9, "middleAt": 0.42, "middleWidth": 0.16 },
+  "gradeCurve": { "steepness": 5.4, "bottomBend": 2.04, "middleLift": 9, "middleAt": 0.42, "middleWidth": 0.16 },
   "columns": [
     {
       "label": "Year",
@@ -82,7 +82,7 @@
     { "name": "ZERTZ", "values": [1999, 2.6, 40, 1, 0, 4, 3, 5, 5, 1, 1, 1, 3, 0, 1, 5] },
     { "name": "Small World", "values": [2009, 2.35, 120, 1, 0, 5, 2, 4, 3, 4, 3, 2, 2, 0, 1, 5] },
     { "name": "Century Eastern Wonders", "values": [2018, 2.14, 120, 1, 0, 4, 3, 4, 4, 3, 3, 2, 3, 0, 1, 5] },
-    { "name": "Cuphead: Fast Rolling Dice Game", "values": [2021, 2, 60, 0, 0, 4, 4, 4, 2, 5, 4, 3, 2, 0, 1, 5] },
+    { "name": "Cuphead: Fast Rolling Dice Game", "values": [2021, 2, 60, 0, 0, 4, 4, 4, 2, 5, 4, 3, 2, 0, 5, 5] },
     { "name": "Gugong", "values": [2018, 3.09, 160, 1, 0, 4, 4, 4, 3, 3, 3, 3, 2, 0, 1, 5] },
     { "name": "Meadow", "values": [2021, 2.25, 160, 0, 0, 5, 3, 3, 3, 4, 4, 4, 2, 0, 1, 5] },
     { "name": "The Grizzled", "values": [2015, 1.97, 60, 1, 0, 4, 4, 3, 4, 4, 4, 3, 5, 0, 5, 5] },

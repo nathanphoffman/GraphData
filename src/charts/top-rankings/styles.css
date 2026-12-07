@@ -150,6 +150,11 @@
   white-space: nowrap;
 }
 
+/* Drawn over each cell with a shadow, so it shows on top of the cells' own rating colours. */
+.rankings tr.rankings-highlighted td {
+  box-shadow: inset 0 0 0 100vmax color-mix(in srgb, var(--link) 30%, transparent);
+}
+
 .rankings tr.rankings-dimmed {
   opacity: 0.45;
 }
@@ -322,4 +327,22 @@
 
 .language-squares span {
   display: inline-block;
+}
+
+/* The header floats at the top while scrolling. Only on wide windows: a table that scrolls sideways inside itself cannot stick to the window. */
+@media (min-width: 1200px) {
+  .rankings table {
+    display: table;
+    overflow: visible;
+  }
+
+  .rankings thead th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: var(--bg);
+
+    /* Collapsed borders stay behind when the header sticks, so draw the bottom line as a shadow. */
+    box-shadow: inset 0 -1px color-mix(in srgb, var(--fg) 15%, transparent);
+  }
 }

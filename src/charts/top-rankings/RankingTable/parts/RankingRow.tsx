@@ -1,3 +1,4 @@
+import { type MouseEvent, useState } from "react";
 import { PERCENT } from "../../maintenance/quality";
 import { heat, InfoCell, NameCell, RatedCell, type SaveCell } from "../../RankingCells";
 import { fractionBetween, letterGrade } from "../../score/grade";
@@ -5,6 +6,9 @@ import type { Item } from "../../score/ranking_types";
 import type { TableColumns } from "../model/columns";
 import type { RankedRow } from "../model/rankedRows";
 import FeaturesCell from "./FeaturesCell";
+
+/** Clicks on these do their own thing (follow, edit, open), so they leave the highlight alone. */
+const OWN_CLICK_SELECTOR = "a, button, input, dialog, .rankings-editable";
 
 interface RowProps {
   row: RankedRow;
@@ -34,9 +38,15 @@ export function RankingRow({
 }: RowProps) {
   const { item, score, grade, rank } = rankedRow;
   const cell = { item, canEdit, saveCell };
+  const [highlighted, setHighlighted] = useState(false);
+  const classNames = [dimmed && "rankings-dimmed", highlighted && "rankings-highlighted"].filter(Boolean).join(" ");
+
+  const toggleHighlight = (clickEvent: MouseEvent) => {
+    if (!(clickEvent.target as Element).closest(OWN_CLICK_SELECTOR)) setHighlighted(!highlighted);
+  };
 
   return (
-    <tr className={dimmed ? "rankings-dimmed" : undefined}>
+    <tr className={classNames || undefined} onClick={toggleHighlight}>
       <td>{dimmed ? "" : rank}</td>
       <NameCell
         item={item}
