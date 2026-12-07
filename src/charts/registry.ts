@@ -1,6 +1,5 @@
 import type { ComponentType } from "react";
 import ActivityScore from "./activity-score/ActivityScore";
-import AllIntelligence from "./all-intelligence/AllIntelligence";
 import AmericanWobble from "./american-wobble/AmericanWobble";
 import AstronomyTargets from "./astronomy-targets/AstronomyTargets";
 import BoardGames from "./board-games/BoardGames";
@@ -10,7 +9,6 @@ import EconomicSystemsMap from "./economic-systems-map/EconomicSystemsMap";
 import LanguageOutlook from "./language-outlook/LanguageOutlook";
 import MaintainabilityCalculator from "./maintainability-calculator/MaintainabilityCalculator";
 import MinimalismCalculator from "./minimalism-calculator/MinimalismCalculator";
-import NeuronIntelligence from "./neuron-intelligence/NeuronIntelligence";
 import ProjectPriority from "./project-priority/ProjectPriority";
 import RalphLoops from "./ralph-loops/RalphLoops";
 import RuleOfAuthorship from "./rule-of-authorship/RuleOfAuthorship";
@@ -88,14 +86,6 @@ export const charts: ChartEntry[] = [
     component: RuleOfAuthorship,
   },
   {
-    id: "neuron-intelligence",
-    title: "Neuron Intelligence Explorer",
-    category: SCIENCE_CATEGORY,
-    description:
-      "Ranks animals by neuron count against body weight, with adjustable exponents: Neurons^x / Weight^w, then Score^k.",
-    component: NeuronIntelligence,
-  },
-  {
     id: "economic-systems-map",
     title: "Economic Systems Map",
     category: TECH_CATEGORY,
@@ -118,14 +108,6 @@ export const charts: ChartEntry[] = [
     description:
       "A bestiary created by Nathan Hoffman with AI, this is not an official Tiny Mighty project or endorsed in any way by my contributors. Classic fantasy creatures statted with the Tiny Mighty RPG combat table: health, defense, bonus, turns and powers.",
     component: TinyMightyBestiary,
-  },
-  {
-    id: "all-intelligence",
-    title: "All Intelligence",
-    category: SCIENCE_CATEGORY,
-    description:
-      "A universal intelligence table for AI models and humans: 15 columns in 7 groups (thinking, knowledge, perception, action, learning, people, efficiency), combined with a geometric mean. Starts from BenchLM data, with adjustable handling of zero and unmeasured scores.",
-    component: AllIntelligence,
   },
   {
     id: "astronomy-targets",
