@@ -1,7 +1,7 @@
 /* Top rankings */
 /* The rankings table has many columns, so its page is wider than the others. */
 .page:has(.rankings) {
-  max-width: 1600px;
+  max-width: 2000px;
 }
 
 .rankings-tabs {

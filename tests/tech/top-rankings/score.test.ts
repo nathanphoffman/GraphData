@@ -128,7 +128,16 @@ describe("effectiveRating", () => {
 describe("effectiveRating curves", () => {
   const curves = {
     year: { type: "age", oldest: -3000, offset: 7, steepness: 1 },
-    weight: { type: "peak", at: 2, from: 1, fromRating: 3, to: 5 },
+    weight: {
+      type: "points",
+      points: [
+        [1, 3],
+        [2.25, 5],
+        [3.5, 3.5],
+        [4, 2],
+        [5, 1],
+      ],
+    },
     time: { type: "log", from: 5, to: 1200 },
     seasons: { type: "log1p", to: 10 },
     cut: { type: "halving", start: 5 },
@@ -138,12 +147,10 @@ describe("effectiveRating curves", () => {
   const rate = (name: keyof typeof curves, value: number) =>
     effectiveRating({ label: "A", weight: 1, curve: curves[name] }, value);
 
-  it("rates a weight of 2 best, falling in a straight line to 3 at 1 and to 1 at 5", () => {
-    expect(rate("weight", 2)).toBe(5);
-    expect(rate("weight", 1)).toBe(3);
-    expect(rate("weight", 5)).toBe(1);
-    expect(rate("weight", 1.5)).toBeCloseTo(4);
-    expect(rate("weight", 3.5)).toBeCloseTo(3);
+  it("rates a weight on straight lines between the points", () => {
+    expect([1, 2.25, 3.5, 4, 5].map((value) => rate("weight", value))).toEqual([3, 5, 3.5, 2, 1]);
+    expect(rate("weight", 3.75)).toBeCloseTo(2.75);
+    expect(rate("weight", 0.5)).toBe(3);
   });
 
   it("rates the shortest time 5 and the longest 1", () => {
@@ -180,21 +187,7 @@ describe("effectiveRating curves", () => {
 describe("letterGrade", () => {
   it("gives the usual letters", () => {
     expect([100, 96, 90, 85, 75, 61, 59, 0].map(letterGrade)).toEqual(["A+", "A", "A-", "B", "C", "D-", "F", "F"]);
-  });
-});
-
-describe("peak curve with a knee", () => {
-  const column = {
-    label: "Weight",
-    weight: 1,
-    curve: { type: "peak" as const, at: 2, from: 1, fromRating: 3, to: 4.25, kneeAt: 3.25, kneeRating: 3.5 },
-  };
-
-  it("falls gently up to the knee and steeply after it", () => {
-    expect(effectiveRating(column, 2)).toBe(5);
-    expect(effectiveRating(column, 3.25)).toBeCloseTo(3.5);
-    expect(effectiveRating(column, 4.25)).toBe(1);
-    expect(effectiveRating(column, 3.75)).toBeCloseTo(2.25);
+    expect([89.9, 79.9, 59.9].map(letterGrade)).toEqual(["B+", "C+", "F"]);
   });
 });
 

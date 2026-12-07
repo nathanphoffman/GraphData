@@ -59,6 +59,6 @@ const LETTER_GRADES: [number, string][] = [
   [60, "D-"],
 ];
 
-/** The usual school letter for a grade out of 100: A at 93, B at 83, and so on down to F under 60. */
+/** The usual school letter for a grade out of 100, judged to the one decimal shown, so 89.9 stays a B+ rather than rounding up to an A-. */
 export const letterGrade = (gradeValue: number): string =>
-  LETTER_GRADES.find(([minimum]) => Math.round(gradeValue) >= minimum)?.[1] ?? "F";
+  LETTER_GRADES.find(([minimum]) => Number(gradeValue.toFixed(1)) >= minimum)?.[1] ?? "F";

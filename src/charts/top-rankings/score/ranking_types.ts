@@ -16,8 +16,7 @@ export interface Column {
 
 /**
  * How a raw value becomes a rating from 1 to 5, set per column in the ranking's JSON file:
- * - peak: `at` is the best value (5). Below it the rating falls in a straight line to `fromRating` at `from`; above it, in a straight line to 1 at `to`.
- *   With `kneeAt` and `kneeRating`, the line above `at` is gentle down to `kneeRating` at `kneeAt`, then steeper to 1 at `to`.
+ * - points: straight lines between [value, rating] pairs listed from lowest value to highest, level beyond the ends. For things with a sweet spot.
  * - log: 5 at `from` down to 1 at `to`, on a log scale so a few huge values do not flatten the rest. For things where less is better.
  * - log1p: 5 at a value of 0 down to 1 at `to`, on a log scale of 1 + the value, so the first few count for much more than later ones. For counts where fewer is better.
  * - linear: 1 at `from` up to 5 at `to`, in a straight line. For measurements where more is better, like a quality score.
@@ -27,7 +26,7 @@ export interface Column {
  *   (`offset` is how long the fast part lasts, larger `steepness` is faster), reaching 5 only at the `oldest` year.
  */
 export type Curve =
-  | { type: "peak"; at: number; from: number; fromRating: number; to: number; kneeAt?: number; kneeRating?: number }
+  | { type: "points"; points: readonly (readonly [value: number, rating: number])[] }
   | { type: "log"; from: number; to: number }
   | { type: "log1p"; to: number }
   | { type: "linear"; from: number; to: number }

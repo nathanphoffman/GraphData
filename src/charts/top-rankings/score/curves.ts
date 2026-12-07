@@ -7,22 +7,18 @@ const clamp = (rating: number) => Math.min(HIGHEST_RATING, Math.max(LOWEST_RATIN
 
 type CurveOf<Type extends Curve["type"]> = Extract<Curve, { type: Type }>;
 
-/** The rating on a peak curve: rising to 5 at `at`, then falling gently to the knee (when there is one) and on to 1 at `to`. */
-export function peakRating(curve: CurveOf<"peak">, value: number): number {
-  if (value <= curve.at) {
-    const distance = (value - curve.from) / (curve.at - curve.from);
+/** Straight lines between the [value, rating] points, level beyond the first and last. */
+export function pointsRating(curve: CurveOf<"points">, value: number): number {
+  const next = curve.points.findIndex(([at]) => value <= at);
 
-    return clamp(curve.fromRating + (HIGHEST_RATING - curve.fromRating) * distance);
-  }
+  if (next === 0) return curve.points[0][1];
 
-  if (curve.kneeAt === undefined || curve.kneeRating === undefined) {
-    return clamp(HIGHEST_RATING - ((HIGHEST_RATING - LOWEST_RATING) * (value - curve.at)) / (curve.to - curve.at));
-  }
+  if (next === -1) return curve.points[curve.points.length - 1][1];
 
-  if (value <= curve.kneeAt)
-    return clamp(HIGHEST_RATING - ((HIGHEST_RATING - curve.kneeRating) * (value - curve.at)) / (curve.kneeAt - curve.at));
+  const [lowAt, lowRating] = curve.points[next - 1];
+  const [highAt, highRating] = curve.points[next];
 
-  return clamp(curve.kneeRating - ((curve.kneeRating - LOWEST_RATING) * (value - curve.kneeAt)) / (curve.to - curve.kneeAt));
+  return lowRating + ((highRating - lowRating) * (value - lowAt)) / (highAt - lowAt);
 }
 
 export function logRating(curve: CurveOf<"log">, value: number): number {

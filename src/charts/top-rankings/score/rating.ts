@@ -1,11 +1,11 @@
-import { ageRating, anchoredRating, halvingRating, linearRating, log1pRating, logRating, peakRating } from "./curves";
+import { ageRating, anchoredRating, halvingRating, linearRating, log1pRating, logRating, pointsRating } from "./curves";
 import { type Column, type Curve, HIGHEST_RATING, isNumber, LINES_LABEL, LOWEST_RATING } from "./ranking_types";
 
 /** Raw value to a rating from 1 to 5 by the given curve. */
 function applyCurve(curve: Curve, value: number): number {
   switch (curve.type) {
-    case "peak":
-      return peakRating(curve, value);
+    case "points":
+      return pointsRating(curve, value);
     case "log":
       return logRating(curve, value);
     case "anchored":
