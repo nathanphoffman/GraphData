@@ -75,6 +75,9 @@ export function addBloodPressure<T extends { date: string }>(days: T[], readings
 /** How much of the pulse pressure (top minus bottom) counts toward Health. */
 const PULSE_PRESSURE_SHARE = 0.5;
 
+/** How much of the muscle gained so far is taken off Health. */
+const MUSCLE_SHARE = 0.66;
+
 type Health_Inputs = {
   weightWma: number | null;
   muscleTotal: number;
@@ -85,12 +88,12 @@ type Health_Inputs = {
 
 /**
  * Health: the pressure score (half the pulse pressure, plus top, plus bottom) averaged with the weight WMA in lb,
- * minus the muscle gained so far, plus the WMA weight loss and the recent weight loss (both per month).
+ * minus 66% of the muscle gained so far, plus the WMA weight loss and the recent weight loss (both per month).
  * Null until the pressure, the weight WMA and both loss rates exist.
  */
 export function healthOf({ weightWma, muscleTotal, pressure, recentWma, recent }: Health_Inputs): number | null {
   if (!pressure || weightWma === null || recentWma === null || recent === null) return null;
   const pressureScore = (pressure.avgTop - pressure.avgBottom) * PULSE_PRESSURE_SHARE + pressure.avgTop + pressure.avgBottom;
 
-  return (pressureScore + weightWma) / 2 - muscleTotal + recentWma + recent;
+  return (pressureScore + weightWma) / 2 - muscleTotal * MUSCLE_SHARE + recentWma + recent;
 }

@@ -46,8 +46,8 @@ describe("healthOf", () => {
     const [{ pressure }] = addBloodPressure([day("2024-01-01")], READINGS);
     const inputs = { weightWma: 250, muscleTotal: 10, pressure, recentWma: 1, recent: 2 };
 
-    // ((135 - 85) * 0.5 + 135 + 85 + 250) / 2 - 10 + 1 + 2 = 240.5
-    expect(healthOf(inputs)).toBeCloseTo(240.5);
+    // ((135 - 85) * 0.5 + 135 + 85 + 250) / 2 - 10 * 0.66 + 1 + 2 = 243.9
+    expect(healthOf(inputs)).toBeCloseTo(243.9);
   });
 
   it("is null when the pressure, the weight WMA or either weight loss is missing", () => {
