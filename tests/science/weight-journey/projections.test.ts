@@ -45,8 +45,8 @@ describe("addMuscle", () => {
 
   it("matches the net values (training gain minus age loss)", () => {
     expect(totalOn("2025-12-01")).toBeCloseTo(22.14, 1);
-    expect(totalOn("2026-12-01")).toBeCloseTo(32.56, 1);
-    expect(totalOn("2028-06-15")).toBeCloseTo(39.44, 1);
+    expect(totalOn("2026-12-01")).toBeCloseTo(33.89, 1);
+    expect(totalOn("2028-06-15")).toBeCloseTo(41.67, 1);
   });
 
   it("daily gains add up to the total change since the first day", () => {

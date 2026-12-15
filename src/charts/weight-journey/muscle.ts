@@ -13,7 +13,7 @@ const BIRTH_DATE = "1988-12-01";
 const HEIGHT_INCHES = 74;
 const PHASES: Training_Phase[] = [
   { start: "2024-06-01", weeklyHardSets: 75, effort: 0.725 },
-  { start: "2025-12-01", weeklyHardSets: 90, effort: 0.8 },
+  { start: "2025-12-01", weeklyHardSets: 100, effort: 0.8 },
 ];
 
 const MALE_CAPACITY_LB = 44;
