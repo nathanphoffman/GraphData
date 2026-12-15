@@ -6,20 +6,26 @@ interface Training_Phase {
   start: string;
   weeklyHardSets: number;
   effort: number;
+
+  /** average hard sets for one muscle in one session; more of them in a row each add less */
+  setsPerMuscleSession: number;
 }
 
 // Edit these when training changes; add a new phase for each change.
 const BIRTH_DATE = "1988-12-01";
 const HEIGHT_INCHES = 74;
 const PHASES: Training_Phase[] = [
-  { start: "2024-06-01", weeklyHardSets: 75, effort: 0.725 },
-  { start: "2025-12-01", weeklyHardSets: 100, effort: 0.8 },
+  { start: "2024-06-01", weeklyHardSets: 10, effort: 0.66, setsPerMuscleSession: 2 },
+  { start: "2024-12-01", weeklyHardSets: 70, effort: 0.66, setsPerMuscleSession: 3 },
+  { start: "2025-12-01", weeklyHardSets: 90, effort: 0.66, setsPerMuscleSession: 4 },
+  { start: "2026-12-01", weeklyHardSets: 100, effort: 0.66, setsPerMuscleSession: 4 },
 ];
 
 const MALE_CAPACITY_LB = 44;
 const REFERENCE_HEIGHT_INCHES = 70;
 const SETS_WITH_NO_GAIN = 10;
 const SETS_PER_VOLUME_UNIT = 60;
+const SAME_MUSCLE_PENALTY_PER_SET = 0.03;
 const YOUNG_AGE = 30;
 const LATE_START_PENALTY = 0.0003;
 const OLD_AGE = 40;
@@ -51,6 +57,9 @@ function monthTime(monthsLater: number) {
 /** Phase in force at a time: the last one that has started. */
 const phaseAt = (time: number) => PHASES.filter((phase) => toTime(phase.start) <= time).pop() ?? PHASES[0];
 
+/** Share of the gain kept: every set on one muscle in a session after the first costs 3%. */
+const crowdingFactor = (phase: Training_Phase) => 1 - (phase.setsPerMuscleSession - 1) * SAME_MUSCLE_PENALTY_PER_SET;
+
 /** Pounds of muscle the phase would settle at, given the age at that time. */
 function plateauFor(phase: Training_Phase, time: number) {
   const capacity = MALE_CAPACITY_LB * (HEIGHT_INCHES / REFERENCE_HEIGHT_INCHES) ** 2;
@@ -60,7 +69,7 @@ function plateauFor(phase: Training_Phase, time: number) {
     startAge < YOUNG_AGE ? 1 : Math.max(MINIMUM_AGE_FACTOR, 1 - LATE_START_PENALTY * (startAge - YOUNG_AGE) ** 2);
   const age = yearsBetween(toTime(BIRTH_DATE), time);
   const ageFactor = age < OLD_AGE ? 1 : Math.max(MINIMUM_AGE_FACTOR, 1 - OLD_AGE_PENALTY * (age - OLD_AGE));
-  const plateau = capacity * volume * startFactor * ageFactor * phase.effort;
+  const plateau = capacity * volume * startFactor * ageFactor * phase.effort * crowdingFactor(phase);
 
   return phase.weeklyHardSets <= SETS_WITH_NO_GAIN ? 0 : plateau;
 }
