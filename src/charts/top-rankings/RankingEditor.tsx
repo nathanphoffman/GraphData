@@ -3,6 +3,7 @@ import { callApi } from "../../api";
 import { EditButtons } from "../../auth/EditButtons";
 import { useEditor } from "../../auth/useEditor";
 import { infoValue } from "./InlineCell";
+import { ADJUSTED_YEAR_LABEL, withAdjustedYear } from "./score/adjusted_year";
 import type { Ranking } from "./score/ranking_types";
 
 /** Rated columns use a number box so letters cannot be typed, while information columns need free text for values like "2027?". */
@@ -23,13 +24,19 @@ export function RankingEditor({ ranking, onSaved }: { ranking: Ranking; onSaved:
   // The API address of this item; the name is escaped so any characters are safe.
   const itemUrl = `/api/rankings/${ranking.id}/items/${encodeURIComponent(name)}`;
 
-  const values = ranking.columns.map((column, index) =>
+  const typedValues = ranking.columns.map((column, index) =>
     column.weight === undefined ? infoValue(editor.field(String(index))) : Number(editor.field(String(index))),
   );
 
+  // The Adjusted Year is worked out from the other years rather than typed.
+  const { values } = withAdjustedYear({ ...ranking, items: [{ name, values: typedValues }] }).items[0];
+
   const complete =
     name.trim() !== "" &&
-    ranking.columns.every((column, index) => column.weight === undefined || editor.field(String(index)) !== "");
+    ranking.columns.every(
+      (column, index) =>
+        column.weight === undefined || column.label === ADJUSTED_YEAR_LABEL || editor.field(String(index)) !== "",
+    );
 
   const save = (event: FormEvent) => {
     event.preventDefault();
@@ -92,6 +99,8 @@ export function RankingEditor({ ranking, onSaved }: { ranking: Ranking; onSaved:
                 min={column.curve === undefined ? "0" : undefined}
                 max={column.curve === undefined ? "5" : undefined}
                 value={editor.field(String(index))}
+                disabled={column.label === ADJUSTED_YEAR_LABEL}
+                title={column.label === ADJUSTED_YEAR_LABEL ? "Worked out as the average of the original and latest years." : undefined}
                 onChange={(changeEvent) => editor.set(String(index), changeEvent.target.value)}
               />
             </label>

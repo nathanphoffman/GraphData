@@ -9,6 +9,7 @@ import { RankingTable } from "./RankingTable";
 import { EPISODIC_LABEL } from "./RankingTable/model/columns";
 import { firstSort, type Sort } from "./RankingTable/model/sorting";
 import "./styles.css";
+import { withAdjustedYear } from "./score/adjusted_year";
 import { isText, type Ranking } from "./score/ranking_types";
 
 /** The ranking that has its own page, so it is left out of the tabs here. */
@@ -34,7 +35,7 @@ export default function TopRankings() {
     const data = await callApi<{ rankings: Ranking[] }>("/api/rankings");
 
     // Project priority has its own page.
-    setRankings(data.rankings.filter((loaded) => loaded.id !== PROJECT_PRIORITY_ID));
+    setRankings(data.rankings.filter((loaded) => loaded.id !== PROJECT_PRIORITY_ID).map(withAdjustedYear));
   }, []);
 
   // Load the rankings once when the page opens, and show an error if that fails.

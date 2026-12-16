@@ -1,6 +1,7 @@
 import { callApi } from "../../../../api";
 import { withQuality } from "../../maintenance/quality";
 import { SCAFFOLDING_LINES, withStatus } from "../../maintenance/row_adjustments";
+import { withAdjustedYear } from "../../score/adjusted_year";
 import { isNumber, LINES_LABEL, type Ranking } from "../../score/ranking_types";
 import type { SaveCell } from "../../RankingCells";
 
@@ -24,8 +25,8 @@ export function cellSaver(ranking: Ranking, source: Ranking, onSaved: () => Prom
       ),
     };
 
-    // Quality and Status are worked out from the other values, so save them fresh along with the change.
-    const { values } = withStatus(withQuality({ ...source, items: [changed] })).items[0];
+    // Quality, Status and Adjusted Year are worked out from the other values, so save them fresh along with the change.
+    const { values } = withAdjustedYear(withStatus(withQuality({ ...source, items: [changed] }))).items[0];
 
     // Save the whole item; the server adds it or changes it by name.
     await callApi(`/api/rankings/${ranking.id}/items/${encodeURIComponent(item.name)}`, "PUT", { values });

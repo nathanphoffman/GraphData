@@ -5,6 +5,7 @@ import { LanguageSquares } from "./LanguageSquares";
 import { techShares } from "./languageBurden";
 import { DECOMMISSIONED_LABEL, QUALITY_LABEL, STATUS_LABEL, WISHLIST_LABEL } from "./maintenance/maintenance_labels";
 import { type Column, HIGHEST_RATING, isNumber, isText, type Item, LINES_LABEL, LOWEST_RATING } from "./score/ranking_types";
+import { ADJUSTED_YEAR_LABEL } from "./score/adjusted_year";
 import { fractionBetween } from "./score/grade";
 import { ratingOf } from "./score/rating";
 
@@ -131,7 +132,7 @@ export function RatedCell({
       column={column}
       itemName={item.name}
       value={rating}
-      canEdit={canEdit && column.label !== QUALITY_LABEL && column.label !== STATUS_LABEL}
+      canEdit={canEdit && ![QUALITY_LABEL, STATUS_LABEL, ADJUSTED_YEAR_LABEL].includes(column.label)}
       onSave={saveCell(item, index)}
       style={colour}
     >
